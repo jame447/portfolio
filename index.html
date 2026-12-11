@@ -279,20 +279,81 @@
         <div class="section-header">
           <div>
             <div class="eyebrow" data-i18n="cert.eyebrow">Official Credential · Nov 15–21, 2026</div>
-            <h2 class="section-title" data-i18n="cert.title">Verified Competition Certificate</h2>
+            <h2 class="section-title" data-i18n="cert.title">Verified Certificates</h2>
             <p class="section-sub" data-i18n="cert.sub">
-              Signed physical certificate jointly issued by the <strong>Thai Embedded Systems Association (TESA)</strong> and
+              Signed physical certificates jointly issued by the <strong>Thai Embedded Systems Association (TESA)</strong> and
               <strong>KMITL School of Engineering &amp; Prince of Chumphon Campus</strong>.
             </p>
           </div>
           <button
             class="btn btn-secondary btn-sm"
             type="button"
-            data-lightbox="assets/certificate.jpg"
-            data-caption="Official Certificate of Participation — The TESA Top Gun Rally 2026 (Nov 15–21, 2026, KMITL Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
+            data-lightbox="assets/certificate-training.jpg"
+            data-caption="Certificate of Participation — TESA Top Gun Rally 2026 Training Camp (Nov 15–21, 2026, KMITL Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
           >
             Inspect Full Certificate ⤢
           </button>
+        </div>
+
+        <div class="cert-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem;">
+          <figure style="margin:0;">
+            <div
+              class="scorebook-viewport"
+              role="button"
+              tabindex="0"
+              data-lightbox="assets/certificate-training.jpg"
+              data-caption="Certificate of Participation — TESA Top Gun Rally 2026 Training Camp"
+              title="Click to inspect full-resolution certificate"
+            >
+              <img
+                src="assets/certificate-training.jpg"
+                alt="Certificate of Participation — TESA Top Gun Rally 2026 training camp completion, presented to Thiraphat Thongsing (Team TGR-51)"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mono" style="color:var(--text-muted);font-size:0.76rem;padding-top:0.5rem;">
+              Training Camp Participation · Nov 15–21, 2026
+            </figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <div
+              class="scorebook-viewport"
+              role="button"
+              tabindex="0"
+              data-lightbox="assets/certificate.jpg"
+              data-caption="Official competition certificate — TESA Top Gun Rally 2026"
+              title="Click to inspect full-resolution certificate"
+            >
+              <img
+                src="assets/certificate.jpg"
+                alt="Official TESA Top Gun Rally 2026 competition certificate presented to Thiraphat Thongsing (Team TGR-51)"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mono" style="color:var(--text-muted);font-size:0.76rem;padding-top:0.5rem;">
+              Competition Award Certificate · #1 Embedded Integration
+            </figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <div
+              class="scorebook-viewport"
+              role="button"
+              tabindex="0"
+              data-lightbox="assets/TGR2026_gold_certificate.jpg"
+              data-caption="TESA Top Gun Rally 2026 Gold Award — Team TGR-51 (กาแฟอยู่นี่ / Coffee-is-Here)"
+              title="Click to inspect full-resolution gold award certificate"
+            >
+              <img
+                src="assets/TGR2026_gold_certificate.jpg"
+                alt="TESA Top Gun Rally 2026 Gold Award certificate — Team TGR-51 กาแฟอยู่นี่"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mono" style="color:var(--text-muted);font-size:0.76rem;padding-top:0.5rem;">
+              Gold Award Certificate · Team TGR-51 ·
+              <a href="assets/TGR2026_TGR-51_Official_Score_Report.pdf" target="_blank" rel="noopener" style="color:var(--cyan);">Official Score Report (PDF)</a>
+            </figcaption>
+          </figure>
         </div>
 
         <div id="certificatesContainer"></div>
@@ -597,6 +658,27 @@
                   <li><strong>Live Security Operations:</strong> Next.js Admin &amp; Guard dashboards stream real-time <code>Socket.IO</code> events, access history thumbnails, and conditional LINE Messaging API + email alerts.</li>
                   <li><strong>Engineering Post-Mortem:</strong> Documented PCB copper pour improvements, inductive transient suppression, and future roadmap (offline cache, anti-cloning 2FA, TLS &amp; rate limiting).</li>
                 </ul>
+              </div>
+
+              <div class="subcard" style="margin-top: 1rem;">
+                <h4>
+                  <span>Physical Build &amp; Custom PCB Gallery</span>
+                  <span class="badge badge-cyan">EasyEDA · SolidWorks</span>
+                </h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.75rem;">
+                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/SecurityDoorLock_full.jpg" data-caption="Assembled IoT Smart RFID Door Lock hardware" role="button" tabindex="0">
+                    <img src="assets/SecurityDoorLock_full.jpg" alt="Assembled IoT Smart RFID Door Lock hardware unit" style="width:100%; display:block; border-radius:8px;" />
+                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">Assembled Door Lock Unit</figcaption>
+                  </figure>
+                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/2d_pcb.jpg" data-caption="Custom 2-layer EasyEDA PCB layout — JST headers, flyback relay stage, decoupling" role="button" tabindex="0">
+                    <img src="assets/2d_pcb.jpg" alt="Custom 2-layer EasyEDA PCB layout for the RFID door lock" style="width:100%; display:block; border-radius:8px;" />
+                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">Custom 2-Layer PCB Layout</figcaption>
+                  </figure>
+                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/3d_pcb.jpg" data-caption="3D render of the custom carrier PCB with mounted modules" role="button" tabindex="0">
+                    <img src="assets/3d_pcb.jpg" alt="3D render of the custom carrier PCB" style="width:100%; display:block; border-radius:8px;" />
+                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">3D PCB Render</figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
