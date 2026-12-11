@@ -315,9 +315,31 @@ window.PORTFOLIO_DATA = {
         "#3 Day 2 Precision Sensing (38.4 / 40)",
         "Special Problem (2 / 2)"
       ],
-      imageUrl: "assets/certificate.jpg",
+      imageUrl: "assets/certificate-training.jpg",
       caption:
-        "Official Certificate of Participation — The TESA Top Gun Rally 2026 (Nov 15–21, 2026, KMITL Prince of Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
+        "Certificate of Participation — TESA Top Gun Rally 2026 Training Camp (Nov 15–21, 2026, KMITL Prince of Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
+    },
+    {
+      id: "tesa-tgr-2026-gold",
+      badge: "Gold Award Certificate",
+      title: "TGR2026 Gold — Team TGR-51 (กาแฟอยู่นี่)",
+      subtitle: "Thai Embedded Systems Association (TESA) Top Gun Rally 2026 · National Competition",
+      recipient: "Thiraphat Thongsing",
+      teamCode: "TGR-51",
+      dates: "November 2026",
+      location: "KMITL Prince of Chumphon Campus, Chumphon, Thailand",
+      summary:
+        "Gold-level award certificate for top overall team performance at the 20th TESA Top Gun Rally — 79.53/100 team total with #1 Embedded Integration (52.8/55) and #3 Day 2 Precision Sensing (38.4/40).",
+      signatories: [],
+      highlights: [
+        "79.53 / 100 Team Total",
+        "#1 Embedded Integration (52.8 / 55)",
+        "#3 Day 2 Precision Sensing (38.4 / 40)"
+      ],
+      imageUrl: "assets/TGR2026_gold_certificate.jpg",
+      pdfUrl: "assets/TGR2026_TGR-51_Official_Score_Report.pdf",
+      caption:
+        "Gold Award — TESA Top Gun Rally 2026, Team TGR-51 (กาแฟอยู่นี่ / Coffee-is-Here), KMITL Chumphon"
     }
   ],
 
