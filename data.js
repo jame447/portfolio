@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     degree: "B.Eng. in Computer Engineering — Year 3",
     gpa: "≥ 3.20 / 4.00",
     graduation: "Expected 2028",
-    email: "tudtudtudut05@gmail.com",
+    email: "thiraphat67200@gmail.com",
     githubUrl: "https://github.com/jame447",
     portfolioUrl: "https://jame447.github.io/portfolio/",
     location: "Chumphon, Thailand (Ready to relocate: Bangkok / Metro / EEC)",
@@ -26,6 +26,7 @@ window.PORTFOLIO_DATA = {
     resumeUrl: "assets/Resume-Thiraphat-Thongsing.pdf",
     portraitUrl: "assets/myface.jpg",
     scorePhotoUrl: "assets/score.jpg",
+    scoreReportPdfUrl: "assets/TGR2026_TGR-51_Official_Score_Report.pdf",
     certificateUrl: "assets/certificate.jpg",
     rackPhotoUrl: "assets/rack-67200368.png"
   },
