@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
     university: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
     campus: "Prince of Chumphon Campus, Thailand",
     degree: "B.Eng. in Computer Engineering — Year 3",
-    gpa: "≥ 3.20 / 4.00",
+    gpa: "3.04 / 4.00",
     graduation: "Expected 2028",
     email: "thiraphat67200@gmail.com",
     githubUrl: "https://github.com/jame447",
@@ -42,7 +42,7 @@ window.PORTFOLIO_DATA = {
       facts: [
         { label: "Internship Status", value: "Open for Embedded & IoT Internship", detail: "Flexible schedule & duration", accent: "emerald" },
         { label: "Location & Mobility", value: "Ready to Relocate", detail: "Bangkok · Metro · EEC (Chonburi / Rayong) · On-site & Hybrid", accent: "cyan" },
-        { label: "Academic Standing", value: "B.Eng. Computer Engineering (Year 3)", detail: "KMITL Prince of Chumphon · GPAX ≥ 3.20 / 4.00 · Exp. 2028", accent: "amber" },
+        { label: "Academic Standing", value: "B.Eng. Computer Engineering (Year 3)", detail: "KMITL Prince of Chumphon · GPAX 3.04 / 4.00 · Exp. 2028", accent: "amber" },
         { label: "Verified Track Record", value: "#1 TESA Top Gun Rally 2026", detail: "52.8/55 Integration · Official TESA/KMITL Certificate", accent: "emerald" }
       ],
       pillarsHeading: "What I Can Contribute on Day 1",
@@ -77,7 +77,7 @@ window.PORTFOLIO_DATA = {
       facts: [
         { label: "สถานะการฝึกงาน", value: "เปิดรับโอกาสฝึกงาน Embedded & IoT", detail: "ยืดหยุ่นช่วงเวลาและระยะเวลาฝึกงานได้", accent: "emerald" },
         { label: "พื้นที่ที่สะดวกฝึกงาน", value: "พร้อมย้ายที่อยู่ไปฝึกงานได้", detail: "กรุงเทพฯ · ปริมณฑล · EEC (ชลบุรี / ระยอง) · On-site & Hybrid", accent: "cyan" },
-        { label: "การศึกษา", value: "วิศวกรรมคอมพิวเตอร์ ปี 3 (สจล.)", detail: "KMITL วิทยาเขตชุมพรเขตรอุดมศักดิ์ · GPAX ≥ 3.20 · คาดจบปี 2028", accent: "amber" },
+        { label: "การศึกษา", value: "วิศวกรรมคอมพิวเตอร์ ปี 3 (สจล.)", detail: "KMITL วิทยาเขตชุมพรเขตรอุดมศักดิ์ · GPAX 3.04 · คาดจบปี 2028", accent: "amber" },
         { label: "ผลงานระดับประเทศ", value: "อันดับ 1 TESA Top Gun Rally 2026", detail: "Embedded Integration 52.8/55 · มีเกียรติบัตรรับรอง", accent: "emerald" }
       ],
       pillarsHeading: "สิ่งที่พร้อมช่วยทีมตั้งแต่วันแรก (Day-1 Readiness)",
@@ -206,7 +206,7 @@ window.PORTFOLIO_DATA = {
       "contact.eyebrow": "การศึกษาและการติดต่อสำหรับฝึกงาน",
       "contact.title": "พร้อมเข้าร่วมทีมวิศวกรรม Embedded Hardware &amp; Firmware",
       "contact.sub":
-        '<strong>สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (สจล.)</strong> — วิทยาเขตชุมพรเขตรอุดมศักดิ์<br />วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์ (ชั้นปีที่ 3) · เกรดเฉลี่ยสะสม: <strong>≥ 3.20 / 4.00</strong> · คาดว่าจะสำเร็จการศึกษา: <strong>2028</strong><br />กิจกรรม: นักกีฬาแบดมินตันมหาวิทยาลัย / สมาชิกชมรมแบดมินตัน',
+        '<strong>สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (สจล.)</strong> — วิทยาเขตชุมพรเขตรอุดมศักดิ์<br />วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์ (ชั้นปีที่ 3) · เกรดเฉลี่ยสะสม: <strong>3.04 / 4.00</strong> · คาดว่าจะสำเร็จการศึกษา: <strong>2028</strong><br />กิจกรรม: นักกีฬาแบดมินตันมหาวิทยาลัย / สมาชิกชมรมแบดมินตัน',
       "contact.reloc": "ฐานที่ตั้ง สจล. ชุมพร · พร้อมย้ายไปฝึกงาน กรุงเทพฯ / ปริมณฑล / EEC (ชลบุรี–ระยอง) — On-site & Hybrid"
     }
   },
