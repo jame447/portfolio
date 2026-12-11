@@ -212,16 +212,10 @@ window.PORTFOLIO_DATA = {
 
   heroMetrics: [
     {
-      value: "#1",
-      unit: "52.8 / 55",
-      label: "Embedded Integration",
-      detail: "TESA Top Gun Rally 2026 · Team TGR-51"
-    },
-    {
-      value: "#3",
-      unit: "38.4 / 40",
-      label: "Day 2 Precision Sensing",
-      detail: "Capacitive Coffee Moisture Analyzer"
+      value: "3",
+      unit: "Full Systems",
+      label: "End-to-End Engineering Projects",
+      detail: "Firmware · PCB · Enclosure · Cloud Integration"
     },
     {
       value: "4.17 ns",
@@ -234,6 +228,12 @@ window.PORTFOLIO_DATA = {
       unit: "1,295 / 1,300",
       label: "Access Control Pass Rate",
       detail: "13 Scenarios × 100 Hardware/E2E Trials"
+    },
+    {
+      value: "37+",
+      unit: "Lab Reports",
+      label: "Core Engineering Labs",
+      detail: "FPGA · Oscilloscope · Enterprise Networks · Security"
     }
   ],
 
