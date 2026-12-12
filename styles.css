@@ -1675,10 +1675,176 @@ tr:last-child td {
 }
 
 /* ---------------- Clean Print / Save-as-PDF Stylesheet ---------------- */
+/* A4 with even margins; Chrome/Edge honour this in print + headless --print-to-pdf */
+@page {
+  size: A4;
+  margin: 12mm 11mm 14mm;
+}
+
 @media print {
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  /* Use the full printable width, not the 1200px screen container */
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* One text column: side-by-side columns squash cards and split them badly */
+  .scorebook-grid,
+  .contact-panel,
+  .two-col,
+  .labs-grid,
+  .pillar-grid,
+  .contrib-banner,
+  .trial-grid,
+  .stage-row,
+  .engineer-specs,
+  .skills-grid,
+  .kpi-strip,
+  .recruiter-facts,
+  .sim-readout-grid,
+  .cert-meta-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.55rem !important;
+  }
+
+  /* Hero stays two-up: portrait beside the pitch, otherwise it eats 2 pages */
+  .hero-grid {
+    grid-template-columns: 1.4fr 0.6fr !important;
+    gap: 0.9rem !important;
+    align-items: start !important;
+  }
+
+  .hero-grid img {
+    max-height: 190px !important;
+    object-fit: cover !important;
+  }
+
+  /* Certificate: image beside details keeps one card on one page */
+  .certificate-grid {
+    grid-template-columns: 0.85fr 1.15fr !important;
+    gap: 0.8rem !important;
+    align-items: start !important;
+  }
+
+  .certificate-frame img {
+    width: 100% !important;
+    max-height: 210px !important;
+    object-fit: contain !important;
+  }
+
+  /* Scroll boxes must expand, never clip */
+  .scorebook-viewport,
+  .table-wrap,
+  .terminal-box,
+  .scoreboard-scroll,
+  .lightbox-stage {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    cursor: default !important;
+  }
+
+  /* Dark panels become white cards: no ink floods, no reliance on "background graphics" */
+  .terminal-box,
+  .terminal-box *,
+  .lcd-bezel,
+  .lcd-bezel *,
+  .chart-frame,
+  .chart-frame * {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100% !important;
+    /* taller-than-page art gets scaled down instead of being split or clipped */
+    max-height: 232mm !important;
+    height: auto !important;
+    object-fit: contain !important;
+    break-inside: avoid;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Links: legible blue, underlined, clickable when the PDF is saved */
+  a {
+    color: #0b5e8a !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px;
+  }
+
+  table {
+    width: 100% !important;
+    font-size: 8.5pt !important;
+  }
+
+  td,
+  th {
+    padding: 3px 6px !important;
+  }
+
+  pre,
+  code,
+  .mono,
+  .terminal-box {
+    font-size: 8.5pt !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  /* Page rhythm: sections flow (forced breaks leave near-empty pages), but a
+     section may never start with only its heading at the bottom of a page. */
+  .section-header,
+  .eyebrow {
+    break-after: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  /* Small blocks stay whole; tall cards may flow across a page break
+     instead of overflowing and losing content */
+  .subcard,
+  .trial-item,
+  .kpi-card,
+  .fact-card,
+  .pillar-card,
+  .track-card,
+  .cert-meta-item,
+  .spec-chip,
+  figure,
+  table,
+  tr,
+  li {
+    break-inside: avoid;
+  }
+
+  .panel,
+  .project-card,
+  .certificate-card,
+  .lab-card,
+  .recruiter-dossier,
+  .engineer-card {
+    break-inside: auto;
   }
 
   body {
@@ -1699,8 +1865,33 @@ tr:last-child td {
   .hero-cta,
   .lang-switch,
   #copyEmailBtn,
-  .tactile-btn {
+  .tactile-btn,
+  button,
+  select {
     display: none !important;
+  }
+
+  /* Links that look like buttons stay as plain underlined links (keep the href) */
+  a.btn {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: #0b5e8a !important;
+    -webkit-text-fill-color: #0b5e8a !important;
+    text-decoration: underline !important;
+  }
+
+  /* LCD / scoreboard numerals: solid colour, never light-on-white */
+  .score-total-big,
+  .lcd-screen,
+  .lcd-screen *,
+  .lcd-row,
+  .lcd-row *,
+  .readout-box,
+  .readout-box * {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    background-image: none !important;
   }
 
   .section,
@@ -1773,9 +1964,8 @@ tr:last-child td {
   }
 
   .scorebook-viewport {
-    height: auto !important;
-    max-height: 460px;
-    overflow: hidden !important;
+    /* full image, no clipping — see overflow rule above */
+    max-width: 100%;
   }
 
   .tab-pane {
