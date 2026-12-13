@@ -1,997 +1,562 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiraphat Thongsing — Embedded Systems &amp; IoT Engineering Internship Portfolio</title>
-  <meta
-    name="description"
-    content="Embedded Systems &amp; IoT Internship Portfolio of Thiraphat Thongsing (KMITL). #1 Embedded Integration &amp; #3 Day 2 Sensing at TESA Top Gun Rally 2026, custom 2-layer EasyEDA PCBs, ESP32/Arduino C/C++, FPGA, ready to relocate (Bangkok / EEC / Hybrid)."
-  />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="canonical" href="https://jame447.github.io/portfolio/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jame447.github.io/portfolio/" />
-  <meta property="og:title" content="Thiraphat Thongsing — Embedded Systems &amp; IoT Internship Portfolio" />
-  <meta
-    property="og:description"
-    content="KMITL Computer Engineering (Year 3, GPA 3.04) · #1 TESA Top Gun Rally 2026 Embedded Integration · ESP32/Arduino C/C++, EasyEDA 2-Layer PCB, MQTT/ESP-NOW · Ready to relocate (Bangkok / EEC / Hybrid)."
-  />
-  <meta property="og:image" content="https://jame447.github.io/portfolio/assets/og-card.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Thiraphat Thongsing — Embedded Systems &amp; IoT Internship Portfolio" />
-  <meta
-    name="twitter:description"
-    content="#1 TESA Top Gun Rally 2026 Embedded Integration · ESP32/Arduino Firmware · Custom 2-Layer PCB · Open for Embedded &amp; IoT Internship (Bangkok / EEC / Hybrid)."
-  />
-  <meta name="twitter:image" content="https://jame447.github.io/portfolio/assets/og-card.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiraphat Thongsing — Engineering Portfolio</title>
+<meta name="description" content="Embedded systems, instrumentation and the network behind the data. Computer Engineering, KMITL. TESA Top Gun Rally 2026 gold award.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thiraphat Thongsing — Engineering Portfolio">
+<meta property="og:description" content="Embedded systems, instrumentation and the network behind the data. Gold award, TESA Top Gun Rally 2026.">
+<meta property="og:image" content="https://jame447.github.io/portfolio/assets/og-card.png">
+<meta property="og:url" content="https://jame447.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@400;500&family=Montserrat:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Sticky Navigation Bar -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">TT</span>
-        <span class="brand-meta">
-          <span>Thiraphat Thongsing</span>
-          <small>Embedded &amp; IoT · KMITL 67200368</small>
-        </span>
-      </a>
+<div id="progress"></div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#internship" data-i18n="nav.internship">Internship</a></li>
-        <li><a href="#projects" data-i18n="nav.projects">Systems</a></li>
-        <li><a href="#moisture-lab" data-i18n="nav.sim">Firmware Sim</a></li>
-        <li><a href="#skills" data-i18n="nav.stack">Stack</a></li>
-        <li><a href="#labs" data-i18n="nav.labs">Labs</a></li>
-        <li><a href="#scorebook" data-i18n="nav.scorebook">Scorebook</a></li>
-        <li><a href="#certificates" data-i18n="nav.certificate">Certificate</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-      </ul>
+<header class="top">
+  <div class="wrap">
+    <div class="mono">Thiraphat&nbsp;Thongsing <span class="muted">/ Engineering Portfolio</span></div>
+    <nav class="mono">
+      <a href="#index">Index</a>
+      <a href="#work">Work</a>
+      <a href="#notes">Notes</a>
+      <a href="#caps">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" type="button" data-lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="th">ไทย</button>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="assets/Resume-Thiraphat-Thongsing.pdf" target="_blank" rel="noopener" data-i18n="nav.resume">
-          Resume PDF
-        </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">
-          ☰
-        </button>
-      </div>
+<!-- ============ HERO ============ -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="mono kicker muted">Engineering Portfolio — 2024 / 2026 · Student ID 67200368</div>
+      <h1 class="display h1">Thiraphat<br>Thongsing</h1>
+      <p class="thai">ธีรภัทร ทองสิงห์</p>
+      <p class="lead" style="margin-top:.9em">
+        Computer Engineering at KMITL. I build the analog front-end, lay out the board,
+        write the firmware, then calibrate against a lab reference until the numbers agree.
+      </p>
     </div>
-  </header>
-
-  <main id="top">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-badges">
-              <span class="badge badge-emerald" data-i18n="hero.badgeAvail">
-                <span class="pulse-dot"></span>
-                Open for Embedded &amp; IoT Internship (Ready to Relocate)
-              </span>
-              <span class="badge badge-cyan">3 Engineering Projects · 37+ Labs</span>
-              <span class="badge badge-amber">GPA 3.04 / 4.00</span>
-            </div>
-
-            <h1 class="hero-title" data-i18n="hero.title">
-              Deterministic <span class="accent">Hardware–Firmware</span> Co-Design for Real-Time IoT
-            </h1>
-            <p class="hero-subtitle" data-i18n="hero.subtitle">
-              Thiraphat Thongsing (ธีรภัทร ทองสิงห์) — Year 3 Computer Engineering, KMITL Prince of Chumphon
-            </p>
-            <p class="hero-desc" data-i18n="hero.desc">
-              I engineer bare-metal ESP32 &amp; Arduino firmware, analog/capacitive comparator front-ends,
-              custom 2-layer EasyEDA PCBs, and resilient MQTT/ESP-NOW telemetry pipelines. Placed
-              <strong>#1 in Embedded Integration (52.8/55)</strong> and <strong>#3 in Day 2 Sensing (38.4/40)</strong>
-              at TESA Top Gun Rally 2026.
-            </p>
-
-            <div class="hero-cta">
-              <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Inspect Flagship Systems</a>
-              <a class="btn btn-secondary" href="#internship" data-i18n="hero.ctaBrief">Recruiter Brief &amp; Readiness</a>
-              <a class="btn btn-secondary" href="assets/Resume-Thiraphat-Thongsing.pdf" target="_blank" rel="noopener" data-i18n="hero.ctaResume">
-                Open Resume (PDF)
-              </a>
-            </div>
-
-            <div class="hero-meta-line">
-              <span>MCU: ESP32 / ESP32-CAM / Uno R3</span>
-              <span>EDA: EasyEDA 2-Layer · Quartus FPGA</span>
-              <span>Protocols: SPI · I2C · ESP-NOW · NRF24 · MQTT</span>
-            </div>
-          </div>
-
-          <!-- Engineer Profile Card with myface.jpg -->
-          <aside class="engineer-card" aria-label="Engineer Profile Card">
-            <div class="engineer-card-head">
-              <span>ENGINEER CREDENTIAL // PORTFOLIO</span>
-              <span class="badge badge-cyan">ID 67200368</span>
-            </div>
-
-            <div
-              class="portrait-frame"
-              role="button"
-              tabindex="0"
-              data-lightbox="assets/myface.jpg"
-              data-caption="Thiraphat Thongsing — Team TGR-51 Embedded Lead, TESA Top Gun Rally 2026 #20 (KMITL Chumphon)"
-            >
-              <img
-                src="assets/myface.jpg"
-                alt="Thiraphat Thongsing wearing 20th Anniversary TESA Top Gun Rally shirt and lanyard"
-              />
-              <div class="portrait-caption">
-                <div>
-                  <strong>Thiraphat Thongsing</strong>
-                  <span>Embedded Hardware &amp; Firmware Lead</span>
-                </div>
-                <span class="badge">Zoom ⤢</span>
-              </div>
-            </div>
-
-            <div class="engineer-specs">
-              <div class="spec-chip">
-                <small>Track 1 Timing</small>
-                <strong>240 MHz CCOUNT</strong>
-              </div>
-              <div class="spec-chip">
-                <small>Resolution</small>
-                <strong>4.17 ns (~0.004 pF)</strong>
-              </div>
-              <div class="spec-chip">
-                <small>PCB / CAD</small>
-                <strong>EasyEDA · SolidWorks</strong>
-              </div>
-              <div class="spec-chip">
-                <small data-i18n="hero.specRelocLabel">Relocation</small>
-                <strong data-i18n="hero.specRelocVal">BKK / EEC / Hybrid</strong>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- 4-Card Telemetry KPI Strip -->
-        <div class="kpi-strip" id="heroKpis"></div>
-      </div>
-    </section>
-
-    <!-- ==================== RECRUITER QUICK-BRIEF / INTERNSHIP READINESS ==================== -->
-    <section class="section" id="internship">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="intern.eyebrow">Recruiter Quick-Brief · Internship Application</div>
-            <h2 class="section-title" data-i18n="intern.title">Internship Profile &amp; Day-1 Readiness</h2>
-            <p class="section-sub" data-i18n="intern.sub">
-              At-a-glance hiring summary covering target roles, relocation flexibility, and immediate hardware–firmware capabilities backed by verified proofs.
-            </p>
-          </div>
-          <div class="recruiter-actions">
-            <a class="btn btn-primary btn-sm" href="assets/Resume-Thiraphat-Thongsing.pdf" target="_blank" rel="noopener" data-i18n="intern.btnResume">
-              Download Resume PDF
-            </a>
-            <button class="btn btn-secondary btn-sm" id="copyPortfolioBtn" type="button" data-i18n="intern.btnCopy">
-              Copy Portfolio Link
-            </button>
-            <button class="btn btn-secondary btn-sm" id="printPortfolioBtn" type="button" data-i18n="intern.btnPrint">
-              Print / Save PDF
-            </button>
-          </div>
-        </div>
-
-        <div id="internshipBriefContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SCOREBOOK PROOF SECTION (score.jpg) ==================== -->
-    <section class="section" id="scorebook">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="score.eyebrow">Competition Proof · Nov 15–21, 2026</div>
-            <h2 class="section-title" data-i18n="score.title">TESA Top Gun Rally 2026 #20 Official Scorebook</h2>
-            <p class="section-sub" data-i18n="score.sub">
-              Official team scorecard from <code>tesa-score.c333m.site</code> for Team <strong>TGR-51 (กาแฟอยู่นี่ / Coffee-is-Here)</strong>,
-              highlighting Track 1 Embedded Integration <strong>#1 nationally (52.8/55)</strong> and Day 2 Precision Sensing <strong>#3 (38.4/40)</strong>.
-            </p>
-          </div>
-          <div class="scorebook-actions">
-            <a
-              class="btn btn-secondary btn-sm"
-              href="assets/TGR2026_TGR-51_Official_Score_Report.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              Official Score Report (PDF) ⤢
-            </a>
-            <button
-              class="btn btn-secondary btn-sm"
-              type="button"
-              data-lightbox="assets/certificate-training.jpg"
-              data-caption="Training Camp Participation — TESA Top Gun Rally 2026 (Nov 15–21, 2026, KMITL Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
-            >
-              View Certificate ⤢
-            </button>
-          </div>
-        </div>
-
-        <div class="scorebook-grid">
-          <div class="panel">
-            <div class="score-summary-bar">
-              <div>
-                <div class="eyebrow" style="margin-bottom: 0.25rem;">Team TGR-51 · KMITL</div>
-                <div class="score-total-big">79.53 <span>/ 100 Total</span></div>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <span class="badge badge-emerald">#1 Embedded Integration · 52.8/55</span>
-                <span class="badge badge-cyan">#3 Embedded Day 2 · 38.4/40</span>
-                <span class="badge badge-amber">Special Problem · 2/2</span>
-              </div>
-            </div>
-
-            <div class="tracks-list" id="scoreTracksContainer"></div>
-          </div>
-
-          <aside class="scorebook-photo-card">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="font-family: var(--font-display); font-size: 0.96rem;">Verified Screenshot (<code>score.jpg</code>)</strong>
-              <span class="badge badge-emerald no-print">Scroll / Click Zoom</span>
-            </div>
-            <div
-              class="scorebook-viewport"
-              role="button"
-              tabindex="0"
-              data-lightbox="assets/score_report_p1.jpg"
-              data-caption="TGR2026 Official Score Report — Team TGR-51 (กาแฟอยู่นี่) · TESA Top Gun Rally 2026"
-              title="Click to inspect full-resolution official score report"
-            >
-              <img
-                src="assets/score_report_p1.jpg"
-                alt="TGR2026 Official Score Report — Team TGR-51 showing 79.53/100 total, #1 Embedded Integration 52.8/55, and #3 Day 2 38.4/40"
-              />
-            </div>
-            <small class="mono" style="color: var(--text-muted); font-size: 0.76rem;">
-              <span class="no-print">Scroll inside frame or click to open full-scale lightbox · </span>
-              <a href="assets/TGR2026_TGR-51_Official_Score_Report.pdf" target="_blank" rel="noopener" style="color: var(--accent);">Download Official Score Report (PDF)</a>
-            </small>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== OFFICIAL CERTIFICATES SECTION ==================== -->
-    <section class="section" id="certificates">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="cert.eyebrow">Official Credential · Nov 15–21, 2026</div>
-            <h2 class="section-title" data-i18n="cert.title">Verified Certificates</h2>
-            <p class="section-sub" data-i18n="cert.sub">
-              Signed physical certificates jointly issued by the <strong>Thai Embedded Systems Association (TESA)</strong> and
-              <strong>KMITL School of Engineering &amp; Prince of Chumphon Campus</strong>.
-            </p>
-          </div>
-          <button
-            class="btn btn-secondary btn-sm"
-            type="button"
-            data-lightbox="assets/certificate-training.jpg"
-            data-caption="Certificate of Participation — TESA Top Gun Rally 2026 Training Camp (Nov 15–21, 2026, KMITL Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
-          >
-            Inspect Full Certificate ⤢
-          </button>
-        </div>
-
-        <div class="cert-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem;">
-          <figure style="margin:0;">
-            <div
-              class="scorebook-viewport"
-              role="button"
-              tabindex="0"
-              data-lightbox="assets/certificate-training.jpg"
-              data-caption="Certificate of Participation — TESA Top Gun Rally 2026 Training Camp"
-              title="Click to inspect full-resolution certificate"
-            >
-              <img
-                src="assets/certificate-training.jpg"
-                alt="Certificate of Participation — TESA Top Gun Rally 2026 training camp completion, presented to Thiraphat Thongsing (Team TGR-51)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="mono" style="color:var(--text-muted);font-size:0.76rem;padding-top:0.5rem;">
-              Training Camp Participation · Nov 15–21, 2026
-            </figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <div
-              class="scorebook-viewport"
-              role="button"
-              tabindex="0"
-              data-lightbox="assets/TGR2026_gold_certificate.jpg"
-              data-caption="Gold Award — TESA Top Gun Rally 2026, Team TGR-51 (กาแฟอยู่นี่ / Coffee-is-Here)"
-              title="Click to inspect full-resolution certificate"
-            >
-              <img
-                src="assets/TGR2026_gold_certificate.jpg"
-                alt="TGR2026 Gold Award certificate — Team TGR-51 (กาแฟอยู่นี่), Thiraphat Thongsing"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="mono" style="color:var(--text-muted);font-size:0.76rem;padding-top:0.5rem;">
-              Gold Award · Team TGR-51 ·
-              <a href="assets/TGR2026_TGR-51_Official_Score_Report.pdf" target="_blank" rel="noopener" style="color:var(--cyan);">Official Score Report (PDF)</a>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div id="certificatesContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== FLAGSHIP EMBEDDED PROJECTS ==================== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="proj.eyebrow">Hardware · Firmware · Telemetry</div>
-            <h2 class="section-title" data-i18n="proj.title">Flagship Embedded Engineering Systems</h2>
-            <p class="section-sub" data-i18n="proj.sub">
-              End-to-end engineering dossiers with live firmware simulators, authentic schematics, custom PCB layouts,
-              and quantified bench &amp; field verification results (incl. TESA TGR 2026 competition data).
-            </p>
-          </div>
-        </div>
-
-        <!-- ============ PROJECT 01: CAPACITIVE COFFEE MOISTURE ANALYZER ============ -->
-        <article class="project-card" id="moisture-lab">
-          <div class="project-header">
-            <div>
-              <div class="project-index">System 01 · Capacitance &amp; Moisture Metrology (TESA TGR 2026)</div>
-              <h3 class="project-title">Precision Capacitive Coffee Moisture Analyzer &amp; Seam Hub Telemetry</h3>
-              <div class="project-role">
-                Role: <strong>Embedded Hardware &amp; Firmware Lead (Track 1)</strong> · Nov 2026 · Placed #1 Integration &amp; #3 Day 2
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="badge badge-emerald">52.8/55 Integration (#1)</span>
-              <span class="badge badge-cyan">ESP32 · LM393 · 4.17 ns</span>
-              <span class="badge">PWL / OLS / Quad · NVS</span>
-              <span class="badge">MQTT · FastAPI Seam Hub</span>
-            </div>
-          </div>
-
-          <div class="contrib-banner" id="contrib-p1"></div>
-
-          <div class="tab-bar" data-tab-group="proj1">
-            <button class="tab-btn active" type="button" data-tab="p1-sim">Interactive Firmware &amp; Calibration Lab</button>
-            <button class="tab-btn" type="button" data-tab="p1-arch">Signal DSP &amp; Pinout</button>
-            <button class="tab-btn" type="button" data-tab="p1-sch">Real LM393 Schematics</button>
-            <button class="tab-btn" type="button" data-tab="p1-bench">Benchmarks vs mini GAC</button>
-          </div>
-
-          <!-- P1 Tab 1: Interactive Simulator -->
-          <div class="tab-pane active" id="p1-sim">
-            <div class="two-col">
-              <div class="subcard">
-                <h4>
-                  <span>ESP32 v24 Moisture Engine + Seam Hub TV Simulator</span>
-                  <span class="badge badge-cyan">Live Math Sync</span>
-                </h4>
-                <div class="sim-controls">
-                  <div class="preset-row" id="moisturePresets"></div>
-
-                  <div class="control-group">
-                    <label for="capSlider">
-                      <span>Measured Box Capacitance (<code>C_total</code>)</span>
-                      <span class="mono" style="color: var(--cyan);" id="capSliderVal">25.79 pF</span>
-                    </label>
-                    <input id="capSlider" type="range" min="10.0" max="32.5" step="0.01" value="25.79" />
-                  </div>
-
-                  <div class="control-group">
-                    <label>
-                      <span>Regression Model (<code>MODE</code>)</span>
-                      <span class="mono" style="color: var(--amber);" id="modelEqLabel">PWL 3-Point</span>
-                    </label>
-                    <div class="preset-row" id="fitModelBtns">
-                      <button class="preset-btn active" type="button" data-model="PWL">PWL (Default)</button>
-                      <button class="preset-btn" type="button" data-model="LIN">OLS Linear</button>
-                      <button class="preset-btn" type="button" data-model="QUAD">Lagrange Quad</button>
-                    </div>
-                  </div>
-
-                  <div class="control-group">
-                    <label for="defectSlider">
-                      <span>Seam Hub Vision Input: Defect % (Track 2 RPi 5) &amp; Screen Mesh</span>
-                      <span class="mono" style="color: var(--emerald);" id="defectSliderVal">2.0% · #16</span>
-                    </label>
-                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center;">
-                      <input id="defectSlider" type="range" min="0" max="16" step="0.1" value="2.0" />
-                      <select id="screenSelect" aria-label="Screen Mesh Size" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.6rem; font-family: var(--font-mono); font-size: 0.82rem;">
-                        <option value="12">Screen #12</option>
-                        <option value="13">Screen #13</option>
-                        <option value="14">Screen #14</option>
-                        <option value="15">Screen #15</option>
-                        <option value="16" selected>Screen #16</option>
-                        <option value="17">Screen #17</option>
-                        <option value="18">Screen #18</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="sim-readout-grid">
-                    <div class="readout-box">
-                      <small>Moisture Output</small>
-                      <strong id="simMoistureOut">11.30 %</strong>
-                    </div>
-                    <div class="readout-box">
-                      <small>Charge Time (CCOUNT)</small>
-                      <strong id="simTimeNsOut" style="font-size: 0.98rem;">26,392 ns</strong>
-                    </div>
-                    <div class="readout-box">
-                      <small>Seam Hub True Value</small>
-                      <strong id="simTvOut" style="color: var(--emerald);">128.54 ฿/kg</strong>
-                    </div>
-                  </div>
-
-                  <div class="terminal-box" id="moistureTerminal" aria-live="polite"></div>
-                </div>
-              </div>
-
-              <div class="subcard">
-                <h4>
-                  <span>v24 Calibration Curve (<code>C_total</code> pF vs Moisture %)</span>
-                  <span class="badge" id="seamGradeBadge">GRADE_1 · M=1.00</span>
-                </h4>
-                <div class="chart-frame">
-                  <svg id="calCurveSvg" viewBox="0 0 460 280" width="100%" aria-label="Capacitance vs Moisture calibration curve"></svg>
-                </div>
-                <ul class="bullet-list" style="margin-top: 0.9rem;">
-                  <li><strong>C₀ Parasitic Subtraction:</strong> Empty 3-slot <code>5×10 cm</code> PCB box baseline <code>10.72 pF</code> with <code>2.20 pF</code> deadband (<code>≤ 12.92 pF → 0.00%</code>).</li>
-                  <li><strong>50 Hz Hum Cancellation:</strong> <code>24</code> dipole warm-up cycles + <code>384</code> measurement cycles (<code>~160 ms = 8 full 50 Hz mains cycles</code>), 40% center trimmed-mean + 50/50 median filter.</li>
-                  <li><strong>Integration Seam Hub:</strong> Moisture fuses with RPi 5 Edge AI defects via <code>TV = 120 × G(d) × M(m) × S(s)</code> (moisture penalty triggers above <code>12.5%</code>, cliff <code>0.60×</code> above <code>15.0%</code>).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- P1 Tab 2: Architecture & Pinout -->
-          <div class="tab-pane" id="p1-arch">
-            <div class="two-col">
-              <div class="subcard">
-                <h4>Hardware Constraints &amp; Firmware DSP Architecture</h4>
-                <ul class="bullet-list">
-                  <li><strong>Strict Competition Hardware:</strong> ESP32 DevKit V1, LM393 DIP-8 Dual Voltage Comparator, single <code>1 MΩ</code> RC charging resistor (measured <code>1.027 MΩ</code>), <code>10 kΩ</code> trimpot setting <code>Vref ≈ 1.65 V</code> (inside LM393 <code>0..VCC-1.5V</code> input common-mode window), <code>10 kΩ / 2 kΩ</code> open-collector pull-up, and <code>0.1 µF</code> switch hardware debounce.</li>
-                  <li><strong>Inverting Comparator Trick:</strong> Wiring <code>Vc → IN1-</code> and <code>Vref → IN1+</code> forces LM393's open-collector transistor to pull <code>OUT1</code> <code>HIGH → LOW</code> in nanoseconds, avoiding slow pull-up slew-rate sensitivity to cable stray capacitance.</li>
-                  <li><strong>Cycle-Accurate Critical Section:</strong> <code>IRAM_ATTR</code> routine under <code>portENTER_CRITICAL(&amp;timingMux)</code> uses single-cycle register macros (<code>GPIO_OUT_W1TS_REG</code>, <code>GPIO_IN_REG</code>) and inline assembly <code>rsr %0, ccount</code> at 240 MHz for <strong>4.17 ns/cycle</strong> resolution (~<code>0.004 pF</code>).</li>
-                  <li><strong>Pre-Rally IoT Prototyping:</strong> Initial telemetry built on NE555P (<code>508.01 kHz</code> baseline via hardware <code>PCNT</code> on <code>GPIO 4</code>), <code>GPIO 34 ADC1</code> divider + <code>25 kHz PWM</code> drying fan (<code>GPIO 18</code>), and Mosquitto MQTT JSON publishing (<code>chumphon/coffee/sensor</code>).</li>
-                </ul>
-              </div>
-
-              <div class="subcard">
-                <h4>ESP32 &amp; LM393 Pin Allocation Table</h4>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Signal</th>
-                        <th>ESP32 Pin</th>
-                        <th>Hardware Function</th>
-                      </tr>
-                    </thead>
-                    <tbody id="moisturePinoutBody"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- P1 Tab 3: Real SVG Schematics -->
-          <div class="tab-pane" id="p1-sch">
-            <div class="two-col">
-              <div class="subcard">
-                <h4>
-                  <span>Physical Sensor Build (Track 1)</span>
-                  <span class="badge badge-emerald">Real Hardware</span>
-                </h4>
-                <div
-                  class="schematic-frame"
-                  role="button"
-                  tabindex="0"
-                  data-lightbox="assets/sensor_chamber.jpg"
-                  data-caption="Track 1 Physical Build: 3-Slot Capacitive Sensor Chamber + LM393 Front-End (TESA Top Gun Rally 2026)"
-                >
-                  <img
-                    src="assets/sensor_chamber.jpg"
-                    alt="Physical Track 1 capacitive sensor chamber hardware photo"
-                  />
-                </div>
-                <p style="margin: 0.7rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
-                  Assembled capacitive sensing hardware used in competition measurements. Click photo to zoom.
-                </p>
-              </div>
-
-              <div class="subcard">
-                <h4>
-                  <span>Day 2: Coffee Moisture Sensor Box Schematic</span>
-                  <span class="badge badge-cyan">3-Slot 5×10 cm PCB</span>
-                </h4>
-                <div
-                  class="schematic-frame"
-                  role="button"
-                  tabindex="0"
-                  data-lightbox="assets/lm393_coffee_moisture_schematic.svg"
-                  data-caption="Day 2 Schematic: ESP32 + LM393 Inverting Comparator + 3-Slot 5x10 cm Copper PCB Capacitive Coffee Sensor Box"
-                >
-                  <img
-                    src="assets/lm393_coffee_moisture_schematic.svg"
-                    alt="ESP32 and LM393 Coffee Bean Moisture Sensor Schematic"
-                  />
-                </div>
-                <p style="margin: 0.7rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
-                  Supports both 2-plate and 3-plate shielded parallel-plate box wiring (<code>J1.1 Vc</code> center, outer plates to <code>GND</code>). Click diagram to zoom.
-                </p>
-              </div>
-
-              <div class="subcard">
-                <h4>
-                  <span>Day 1: Picofarad Capacitance Meter Schematic</span>
-                  <span class="badge badge-amber">R² = 0.999050 vs LCR</span>
-                </h4>
-                <div
-                  class="schematic-frame"
-                  role="button"
-                  tabindex="0"
-                  data-lightbox="assets/lm393_cap_comparator_schematic.svg"
-                  data-caption="Day 1 Schematic: ESP32 + LM393 Picofarad Capacitance Meter (5-20 pF DUT Socket J1)"
-                >
-                  <img
-                    src="assets/lm393_cap_comparator_schematic.svg"
-                    alt="ESP32 and LM393 Picofarad Capacitance Meter Schematic"
-                  />
-                </div>
-                <p style="margin: 0.7rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
-                  Same core breadboard circuit with 2-pin DUT socket <code>J1</code> and unused channel <code>U1B</code> terminated to prevent oscillation. Click diagram to zoom.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- P1 Tab 4: Empirical Benchmarks -->
-          <div class="tab-pane" id="p1-bench">
-            <div class="subcard" style="margin-bottom: 1.15rem;">
-              <h4>Day 2 Repeatability &amp; Accuracy vs DICKEY-john mini GAC (<code>moisture_test_summary_v18.html</code>, Raw Un-Locked Hardware Filter)</h4>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Sample</th>
-                      <th>mini GAC Ref</th>
-                      <th>5 Consecutive ESP32 Readings (%)</th>
-                      <th>Mean (%)</th>
-                      <th>SD Jitter</th>
-                      <th>Rel %Error</th>
-                      <th>Rel %RMSE</th>
-                      <th>Rule 5.2 Score</th>
-                    </tr>
-                  </thead>
-                  <tbody id="v18TableBody"></tbody>
-                </table>
-              </div>
-              <p style="margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
-                <strong>Key Result:</strong> Commercial DICKEY-john mini GAC repeatability spec is <code>±0.20%</code>; ESP32 v18 achieved <code>±0.018%–±0.073%</code> raw jitter (3–10× steadier), while v24 full-box test logs (<code>last test v24.txt</code>) hit <strong>0.00 ns std dev</strong> across 5 repeated presses at <code>~153–160 ms</code> acquisition time.
-              </p>
-            </div>
-
-            <div class="subcard">
-              <h4>Day 1 Picofarad Calibration vs Official Competition LCR Meter (<code>Capa/c *.txt</code>)</h4>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Nominal Capacitor</th>
-                      <th>Competition LCR Reference (Cp)</th>
-                      <th>ESP32 Pre-Cal Readings</th>
-                      <th>ESP32 Post-PWL Cal Readings</th>
-                    </tr>
-                  </thead>
-                  <tbody id="day1TableBody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ============ PROJECT 02: SMART RFID DOOR LOCK & CCTV ============ -->
-        <article class="project-card" id="proj-doorlock">
-          <div class="project-header">
-            <div>
-              <div class="project-index">System 02 · Information &amp; Computer Security · Sep 2026</div>
-              <h3 class="project-title">IoT Smart RFID Door Lock &amp; CCTV Access Control System</h3>
-              <div class="project-role">
-                Role: <strong>Hardware &amp; PCB Design Lead</strong> · Dual-MCU Wireless Architecture · 99.62% Verified Pass Rate
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="badge badge-emerald">1,295 / 1,300 Trials (99.62%)</span>
-              <span class="badge badge-cyan">DOIT ESP32 + ESP32-CAM</span>
-              <span class="badge">EasyEDA 2-Layer PCB</span>
-              <span class="badge">VSPI / HSPI · ESP-NOW</span>
-            </div>
-          </div>
-
-          <div class="contrib-banner" id="contrib-p2"></div>
-
-          <div class="tab-bar" data-tab-group="proj2">
-            <button class="tab-btn active" type="button" data-tab="p2-arch">Hardware, PCB &amp; Non-Blocking Flow</button>
-            <button class="tab-btn" type="button" data-tab="p2-trials">13-Scenario Test Matrix (1,300 Trials)</button>
-            <button class="tab-btn" type="button" data-tab="p2-diag">System Block Topology</button>
-          </div>
-
-          <div class="tab-pane active" id="p2-arch">
-            <div class="two-col">
-              <div class="subcard">
-                <h4>Dual-MCU &amp; Dual-SPI Hardware Engineering</h4>
-                <ul class="bullet-list">
-                  <li><strong>Dual-SPI Bus Isolation:</strong> Wired concurrent MFRC522 readers on separate hardware buses — <strong>VSPI</strong> (Entry, gated by <code>HY-SRF05 ≤ 30–45 cm</code>) and <strong>HSPI</strong> (Exit, independent of ultrasonic proximity) so ingress and egress never collide.</li>
-                  <li><strong>Wake-on-Approach via ESP-NOW:</strong> Main ESP32 transmits <code>nearby 1/0</code> state over peer-to-peer ESP-NOW to <strong>ESP32-CAM</strong>, sleeping camera capture when idle (5 s away hysteresis + 300 ms debounce) and waking <code>:81/stream</code> MJPEG live CCTV + <code>:80/capture</code> JPEG snapshots on entry.</li>
-                  <li><strong>Custom 2-Layer EasyEDA PCB &amp; Flyback Protection:</strong> Routed custom carrier PCB (dated <code>2026-09-15</code>) with JST B2B/B4B/B7B headers, <code>1 kΩ / 2 kΩ</code> Echo voltage divider protecting 3.3 V GPIO from 5 V HY-SRF05 Echo, <code>470 µF + 100 nF</code> rail decoupling, and <strong>1N4007 flyback diode</strong> across the <strong>12V / 0.6A LY-03</strong> solenoid lock driven via relay (<code>HIGH ≈ 5.2 s</code>).</li>
-                  <li><strong>3D-Printed Dual-Unit Wall Enclosure:</strong> Modeled main controller housing (OLED, ultrasonic, buzzer speaker holes) + separate exterior exit RFID housing + camera mount.</li>
-                </ul>
-              </div>
-
-              <div class="subcard">
-                <h4>Security &amp; Async Cloud Architecture</h4>
-                <ul class="bullet-list">
-                  <li><strong>Zero-Wait Unlock Latency:</strong> ESP32 sends authenticated JSON (<code>POST /access</code> with Bearer <code>DEVICE_TOKEN</code>, 5 s timeout) to <strong>NestJS + MySQL + Prisma</strong>. Backend returns <code>granted / denied</code> immediately while fetching <code>GET /capture :80</code> asynchronously in the background — ensuring slow camera frames never delay door release.</li>
-                  <li><strong>Full RBAC Schema:</strong> 5-table relational design (<code>InviteCode</code>, <code>Admin [ADMIN | GUARD]</code> with scrypt password hashing, <code>User</code> RFID UIDs, <code>AccessLog</code>, and retry-queued <code>LineNotification</code>).</li>
-                  <li><strong>Live Security Operations:</strong> Next.js Admin &amp; Guard dashboards stream real-time <code>Socket.IO</code> events, access history thumbnails, and conditional LINE Messaging API + email alerts.</li>
-                  <li><strong>Engineering Post-Mortem:</strong> Documented PCB copper pour improvements, inductive transient suppression, and future roadmap (offline cache, anti-cloning 2FA, TLS &amp; rate limiting).</li>
-                </ul>
-              </div>
-
-              <div class="subcard" style="margin-top: 1rem;">
-                <h4>
-                  <span>Physical Build &amp; Custom PCB Gallery</span>
-                  <span class="badge badge-cyan">EasyEDA · SolidWorks</span>
-                </h4>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.75rem;">
-                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/SecurityDoorLock_full.jpg" data-caption="Assembled IoT Smart RFID Door Lock hardware" role="button" tabindex="0">
-                    <img src="assets/SecurityDoorLock_full.jpg" alt="Assembled IoT Smart RFID Door Lock hardware unit" style="width:100%; display:block; border-radius:8px;" />
-                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">Assembled Door Lock Unit</figcaption>
-                  </figure>
-                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/2d_pcb.jpg" data-caption="Custom 2-layer EasyEDA PCB layout — JST headers, flyback relay stage, decoupling" role="button" tabindex="0">
-                    <img src="assets/2d_pcb.jpg" alt="Custom 2-layer EasyEDA PCB layout for the RFID door lock" style="width:100%; display:block; border-radius:8px;" />
-                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">Custom 2-Layer PCB Layout</figcaption>
-                  </figure>
-                  <figure class="chart-frame" style="margin:0;" data-lightbox="assets/3d_pcb.jpg" data-caption="3D render of the custom carrier PCB with mounted modules" role="button" tabindex="0">
-                    <img src="assets/3d_pcb.jpg" alt="3D render of the custom carrier PCB" style="width:100%; display:block; border-radius:8px;" />
-                    <figcaption class="mono" style="font-size:0.72rem; padding:0.4rem; color:var(--text-muted); text-align:center;">3D PCB Render</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-pane" id="p2-trials">
-            <div class="subcard">
-              <h4>
-                <span>Verified Experimental Matrix — 13 Scenarios × 100 Trials = 1,300 Runs</span>
-                <span class="badge badge-emerald">11/13 Scenarios at 100%</span>
-              </h4>
-              <div class="preset-row" id="trialFilterBtns" style="margin-bottom: 1rem;">
-                <button class="preset-btn active" type="button" data-trial-filter="all">All 13 Scenarios (99.62%)</button>
-                <button class="preset-btn" type="button" data-trial-filter="100">100% Pass (11)</button>
-                <button class="preset-btn" type="button" data-trial-filter="edge">Edge Drops (T01, T12)</button>
-              </div>
-              <div class="trial-grid" id="trialGrid"></div>
-            </div>
-          </div>
-
-          <div class="tab-pane" id="p2-diag">
-            <div class="subcard">
-              <h4>Dual-Bus Hardware &amp; Async Verification Topology</h4>
-              <div class="chart-frame">
-                <svg viewBox="0 0 920 320" width="100%" aria-label="Smart RFID Door Lock Dual-MCU System Architecture">
-                  <defs>
-                    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
-                    </marker>
-                    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
-                    </marker>
-                  </defs>
-                  <!-- Inputs -->
-                  <rect x="20" y="24" width="195" height="58" rx="10" fill="#121a26" stroke="#22d3ee" stroke-width="1.5" />
-                  <text x="34" y="48" fill="#eef2f7" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">RFID Reader IN (RC522)</text>
-                  <text x="34" y="67" fill="#22d3ee" font-size="11" font-family="JetBrains Mono, monospace">VSPI · Gated by Ultrasonic</text>
-
-                  <rect x="20" y="102" width="195" height="58" rx="10" fill="#121a26" stroke="#22d3ee" stroke-width="1.5" />
-                  <text x="34" y="126" fill="#eef2f7" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">RFID Reader OUT (RC522)</text>
-                  <text x="34" y="145" fill="#22d3ee" font-size="11" font-family="JetBrains Mono, monospace">HSPI · Always Ready Exit</text>
-
-                  <rect x="20" y="180" width="195" height="58" rx="10" fill="#121a26" stroke="#f59e0b" stroke-width="1.5" />
-                  <text x="34" y="204" fill="#eef2f7" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">HY-SRF05 Ultrasonic</text>
-                  <text x="34" y="223" fill="#f59e0b" font-size="11" font-family="JetBrains Mono, monospace">≤ 30–45 cm · 1k/2k Divider</text>
-
-                  <!-- ESP32 Main -->
-                  <rect x="285" y="64" width="220" height="140" rx="14" fill="#182232" stroke="#10b981" stroke-width="2" />
-                  <text x="305" y="94" fill="#10b981" font-size="12" font-family="JetBrains Mono, monospace">CUSTOM 2-LAYER PCB</text>
-                  <text x="305" y="118" fill="#eef2f7" font-size="16" font-weight="700" font-family="Space Grotesk, sans-serif">DOIT ESP32 Main</text>
-                  <text x="305" y="142" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">SH1106 I2C OLED · Buzzer</text>
-                  <text x="305" y="162" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">1N4007 Flyback Relay (~5.2s)</text>
-                  <text x="305" y="182" fill="#10b981" font-size="11.5" font-family="JetBrains Mono, monospace">-> LY-03 12V/0.6A Solenoid</text>
-
-                  <!-- ESP32-CAM -->
-                  <rect x="285" y="236" width="220" height="66" rx="12" fill="#121a26" stroke="#f59e0b" stroke-width="1.5" />
-                  <text x="305" y="262" fill="#eef2f7" font-size="14" font-weight="700" font-family="Space Grotesk, sans-serif">ESP32-CAM Node</text>
-                  <text x="305" y="282" fill="#f59e0b" font-size="11" font-family="JetBrains Mono, monospace">JPEG :80/capture · MJPEG :81</text>
-
-                  <!-- NestJS Backend & Clients -->
-                  <rect x="580" y="34" width="315" height="110" rx="14" fill="#121a26" stroke="#22d3ee" stroke-width="1.8" />
-                  <text x="600" y="62" fill="#eef2f7" font-size="15" font-weight="700" font-family="Space Grotesk, sans-serif">NestJS Backend + MySQL / Prisma</text>
-                  <text x="600" y="84" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">POST /access -> Immediate granted/denied</text>
-                  <text x="600" y="104" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">Async GET /capture :80 (Entry Snapshot)</text>
-                  <text x="600" y="124" fill="#10b981" font-size="11.5" font-family="JetBrains Mono, monospace">Bearer DEVICE_TOKEN · scrypt RBAC</text>
-
-                  <rect x="580" y="176" width="315" height="114" rx="14" fill="#121a26" stroke="#10b981" stroke-width="1.5" />
-                  <text x="600" y="204" fill="#eef2f7" font-size="15" font-weight="700" font-family="Space Grotesk, sans-serif">Next.js Guard/Admin + LINE API</text>
-                  <text x="600" y="226" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">Socket.IO Live Access Stream &amp; CCTV</text>
-                  <text x="600" y="246" fill="#9aa7b8" font-size="11.5" font-family="JetBrains Mono, monospace">LINE Messaging Bot &amp; Email Alerts</text>
-                  <text x="600" y="266" fill="#22d3ee" font-size="11.5" font-family="JetBrains Mono, monospace">99.62% Pass Across 1,300 Trials</text>
-
-                  <!-- Wires -->
-                  <line x1="215" y1="53" x2="282" y2="105" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
-                  <line x1="215" y1="131" x2="282" y2="131" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
-                  <line x1="215" y1="209" x2="282" y2="162" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)" />
-                  <line x1="395" y1="204" x2="395" y2="233" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)" />
-                  <text x="404" y="224" fill="#f59e0b" font-size="10.5" font-family="JetBrains Mono, monospace">ESP-NOW nearby 1/0</text>
-                  <line x1="505" y1="114" x2="576" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
-                  <line x1="505" y1="268" x2="640" y2="148" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowAmber)" />
-                  <line x1="735" y1="144" x2="735" y2="172" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ============ PROJECT 03: WIRELESS 2.4 GHz ALARM NODE ============ -->
-        <article class="project-card" id="proj-alarm">
-          <div class="project-header">
-            <div>
-              <div class="project-index">System 03 · Data Communication Course Project · Group CE04</div>
-              <h3 class="project-title">Wireless 2.4 GHz IoT Alarm Node &amp; Alert Subsystem</h3>
-              <div class="project-role">
-                Role: <strong>Embedded Software Developer</strong> · Arduino Uno R3 · NRF24L01 Ch.66 · SolidWorks 2023 Enclosure
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="badge badge-cyan">Arduino Uno R3</span>
-              <span class="badge badge-amber">NRF24L01 · Ch.66 "CE05"</span>
-              <span class="badge">16×2 I2C LCD (0x27)</span>
-              <span class="badge">SolidWorks + 3D Print</span>
-            </div>
-          </div>
-
-          <div class="contrib-banner" id="contrib-p3"></div>
-
-          <div class="two-col">
-            <div class="subcard">
-              <h4>RF Firmware &amp; 6-Node IoT Pipeline</h4>
-              <ul class="bullet-list">
-                <li><strong>Structured RF Packet Parser:</strong> Receives 2.4 GHz SPI frames via <code>nRF24L01p</code> (<code>CSN=7, CE=8</code>, Channel <code>66</code>, address <code>"CE05"</code>) and validates <code>"AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;"</code> payloads while discarding non-protocol frames.</li>
-                <li><strong>Edge-Triggered Button State Machine:</strong> Monitors tactile input on <code>Pin 2 (INPUT_PULLUP)</code> with <code>DEBOUNCE_MS = 80 ms</code>. A <strong>short press (&lt; 1,200 ms)</strong> toggles local Mute while preserving state, whereas a <strong>long press (≥ 1,200 ms)</strong> triggers <code>resetAll()</code>.</li>
-                <li><strong>Active-LOW Siren &amp; 16×2 I2C LCD:</strong> Controls 1-channel 5 V relay (<code>Pin 4: LOW=ON, HIGH=OFF</code>) switching a 12 V siren and renders real-time node diagnostics on a 16×2 I2C LCD (<code>0x27</code>).</li>
-                <li><strong>6-Node Classroom IoT Ecosystem:</strong> Integrated as Node 2 inside a 3D-printed <code>ALERT! CE04</code> SolidWorks enclosure alongside Sensor Node (1), Gateway (3), MQTT + Node-RED (4), Google Apps Script DB (5), and Looker Studio Dashboard (6).</li>
-              </ul>
-            </div>
-
-            <!-- Interactive Alarm Node Simulator -->
-            <div class="subcard">
-              <h4>
-                <span>Interactive Alarm Node Firmware Bench</span>
-                <span class="badge badge-emerald">Try Button &amp; RF Packets</span>
-              </h4>
-
-              <div class="enclosure-sim">
-                <div class="enclosure-brand">
-                  <span>ALERT! CE04</span>
-                  <span class="badge" style="background: rgba(0,0,0,0.45); color: #fecaca; border-color: rgba(255,255,255,0.22);">
-                    CH 66 · "CE05"
-                  </span>
-                </div>
-
-                <div class="lcd-bezel">
-                  <div class="lcd-screen" aria-live="polite">
-                    <div class="lcd-row" id="lcdRow0">Alarm Ready     </div>
-                    <div class="lcd-row" id="lcdRow1">                </div>
-                  </div>
-                </div>
-
-                <div class="alarm-hw-row">
-                  <button
-                    class="tactile-btn"
-                    id="alarmHwBtn"
-                    type="button"
-                    title="Click briefly (<1.2s) to toggle MUTE, or press & hold >=1.2s to RESET ALL"
-                  >
-                    HOLD / PRESS BUTTON (PIN 2)
-                  </button>
-                  <div class="relay-led">
-                    <span class="led-bulb" id="relayLedBulb"></span>
-                    <span id="relayStatusTxt">RELAY OFF (HIGH) · SIREN IDLE</span>
-                  </div>
-                </div>
-              </div>
-
-              <div style="margin-top: 0.9rem;">
-                <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem;">
-                  Send simulated NRF24L01 packet (or hold green button ≥ 1.2 s to Reset):
-                </div>
-                <div class="preset-row" id="alarmPacketBtns"></div>
-              </div>
-
-              <div class="terminal-box" id="alarmSerialLog" style="margin-top: 0.75rem; min-height: 78px;"></div>
-            </div>
-          </div>
-
-          <!-- Interactive 2.4 GHz RF Link Topology -->
-          <div class="subcard" style="margin-top: 1.1rem;">
-            <h4>
-              <span>Interactive 2.4 GHz RF Link Topology — Sensor Nodes → Alarm Node → MQTT</span>
-              <span class="badge badge-cyan">Live Diagram</span>
-            </h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.2rem 0 0.8rem;">
-              Click a sensor node to fire an <code>"AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;"</code> frame across Channel 66 and watch the parser, relay, siren and LCD react. Hold the tactical button (Pin 2) to run the long-press <code>resetAll()</code> path.
-            </p>
-            <iframe src="nrf-diagram.html" title="nRF24L01 RF link topology — interactive diagram"
-              loading="lazy"
-              style="width: 100%; height: 660px; border: 0; border-radius: 14px; background: #080c12; display: block;"></iframe>
-            <div style="margin-top: 0.8rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
-              <a class="btn btn-secondary btn-sm" href="nrf-diagram.html" target="_blank" rel="noopener">Open full-screen diagram</a>
-              <span class="badge">nRF24L01 · CH 66 · Addr “CE05”</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== TECHNICAL SKILLS MATRIX ==================== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="skills.eyebrow">Capabilities Matrix</div>
-            <h2 class="section-title" data-i18n="skills.title">Hardware-to-Cloud Technical Stack</h2>
-            <p class="section-sub" data-i18n="skills.sub">
-              Tools, microcontrollers, instrumentation, protocols, and security stacks verified across competition builds and university lab work.
-            </p>
-          </div>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== CORE ENGINEERING LABS ARCHIVE ==================== -->
-    <section class="section" id="labs">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow" data-i18n="labs.eyebrow">Verified Coursework · 37+ Lab Reports</div>
-            <h2 class="section-title" data-i18n="labs.title">Core Engineering Laboratories</h2>
-            <p class="section-sub" data-i18n="labs.sub">
-              Hands-on hardware, FPGA, oscilloscope signal capture, NRF24L01 2.4 GHz RF alarm nodes, and Linux/Docker defense labs at KMITL Chumphon.
-            </p>
-          </div>
-        </div>
-
-        <div class="filter-row" id="labFilters">
-          <button class="tab-btn active" type="button" data-domain="all">All Domains (7)</button>
-          <button class="tab-btn" type="button" data-domain="digital">Digital Systems &amp; FPGA</button>
-          <button class="tab-btn" type="button" data-domain="datacomm">Data Comm &amp; Signals</button>
-          <button class="tab-btn" type="button" data-domain="security">Security &amp; Linux</button>
-        </div>
-
-        <div class="labs-grid" id="labsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== EDUCATION & CONTACT ==================== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-panel">
-          <div>
-            <div class="eyebrow" data-i18n="contact.eyebrow">Education &amp; Internship Availability</div>
-            <h2 class="section-title" style="font-size: clamp(1.5rem, 2.6vw, 2rem);" data-i18n="contact.title">
-              Ready to Contribute to Embedded Hardware &amp; Firmware Teams
-            </h2>
-            <p class="section-sub" style="margin-top: 0.65rem;" data-i18n="contact.sub">
-              <strong>King Mongkut's Institute of Technology Ladkrabang (KMITL)</strong> — Prince of Chumphon Campus<br />
-              B.Eng. in Computer Engineering (Year 3) · Cumulative GPA: <strong>3.04 / 4.00</strong> · Expected Graduation: <strong>2028</strong><br />
-              Extracurricular: University Badminton Player / Club Member
-            </p>
-          </div>
-
-          <div class="subcard" style="display: grid; gap: 0.75rem;">
-            <div>
-              <small class="mono" style="color: var(--text-dim);">DIRECT EMAIL</small>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.2rem;">
-                <a class="mono" href="mailto:thiraphat67200@gmail.com" style="color: var(--cyan); font-weight: 600;">
-                  thiraphat67200@gmail.com
-                </a>
-                <button class="btn btn-secondary btn-sm" id="copyEmailBtn" type="button">Copy</button>
-              </div>
-            </div>
-            <div>
-              <small class="mono" style="color: var(--text-dim);">GITHUB</small>
-              <div style="margin-top: 0.2rem;">
-                <a class="mono" href="https://github.com/jame447" target="_blank" rel="noopener" style="color: var(--cyan); font-weight: 600;">
-                  github.com/jame447 ↗
-                </a>
-              </div>
-            </div>
-            <div>
-              <small class="mono" style="color: var(--text-dim);">RELOCATION &amp; WORK PREFERENCE</small>
-              <div data-i18n="contact.reloc">Based at KMITL Chumphon · Ready to relocate to Bangkok, Metro &amp; EEC (Chonburi / Rayong) — On-site &amp; Hybrid</div>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem;">
-              <a class="btn btn-primary btn-sm" href="assets/Resume-Thiraphat-Thongsing.pdf" target="_blank" rel="noopener">
-                Download / View Resume PDF
-              </a>
-              <button
-                class="btn btn-secondary btn-sm"
-                type="button"
-                data-lightbox="assets/certificate-training.jpg"
-                data-caption="Training Camp Participation — TESA Top Gun Rally 2026 (Nov 15–21, 2026, KMITL Chumphon) presented to Thiraphat Thongsing (Team TGR-51)"
-              >
-                View Certificate
-              </button>
-              <a
-                class="btn btn-secondary btn-sm"
-                href="assets/TGR2026_TGR-51_Official_Score_Report.pdf"
-                target="_blank"
-                rel="noopener"
-              >
-                Official Score Report (PDF)
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <span>© 2026 Thiraphat Thongsing · Embedded Systems &amp; IoT Engineering Portfolio</span>
-    <span class="mono">Built from verified lab reports, firmware source, schematics, TGR-51 scorebook &amp; official certificate</span>
-  </footer>
-
-  <!-- Full-Resolution Image / Schematic Lightbox Modal -->
-  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
-    <div class="lightbox-bar">
-      <div id="lightboxCaption" class="mono" style="font-size: 0.84rem; color: var(--text);"></div>
-      <button class="btn btn-secondary btn-sm" id="lightboxCloseBtn" type="button">Close (Esc)</button>
-    </div>
-    <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="" />
-    </div>
+    <figure class="portrait fig">
+      <img src="assets/portrait.jpg" alt="Portrait of Thiraphat Thongsing" width="900" height="1119">
+      <figcaption class="mono sm muted">Fig. 01 — Chumphon, 2026</figcaption>
+    </figure>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <div class="hero-meta">
+    <div><div class="n">3.04</div><div class="k mono sm">Cumulative GPA</div></div>
+    <div><div class="n">85</div><div class="k mono sm">Credits earned</div></div>
+    <div><div class="n">37</div><div class="k mono sm">Lab reports</div></div>
+    <div><div class="n">06</div><div class="k mono sm">Selected projects</div></div>
+  </div>
+</div>
+
+<!-- ============ 01 INDEX ============ -->
+<section id="index">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display h2">Index<br><span class="blue">01—06</span></h2>
+      <div class="mono idx muted"><span class="blue">01</span> — Six projects</div>
+    </div>
+    <div class="idx-list">
+      <a class="idx-row rv" href="#p1">
+        <span class="num">01</span>
+        <span class="t">TESA Top Gun Rally</span>
+        <span class="d">Gold award · capacitance moisture instrument · Team TGR-51</span>
+        <span class="y">Nov 2026</span>
+      </a>
+      <a class="idx-row rv" href="#p2">
+        <span class="num">02</span>
+        <span class="t">Smart Door Lock</span>
+        <span class="d">Custom 2-layer PCB · dual RFID · server-side audit trail</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="idx-row rv" href="#p3">
+        <span class="num">03</span>
+        <span class="t">Enterprise Network</span>
+        <span class="d">Huawei AR651 + S5735 · VLAN segmentation · NAT · SSH-only</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="idx-row rv" href="#p4">
+        <span class="num">04</span>
+        <span class="t">Digital Systems</span>
+        <span class="d">Cyclone II FPGA · TTL logic · asynchronous pump controller</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="idx-row rv" href="#p5">
+        <span class="num">05</span>
+        <span class="t">Signals &amp; Telemetry</span>
+        <span class="d">UART framing · NRZ line codes · 64 Hz TDM · MQTT / HTTP</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="idx-row rv" href="#p6">
+        <span class="num">06</span>
+        <span class="t">Security &amp; Hardening</span>
+        <span class="d">RSA-2048 + SHA-256 · TLS 1.2/1.3 · DVWA exploitation</span>
+        <span class="y">2026</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 PROFILE ============ -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display h3">Hardware first</h2>
+      <div class="mono idx muted"><span class="blue">02</span> — Profile</div>
+    </div>
+    <div class="proj-body" style="margin-top:clamp(26px,3.6vw,44px)">
+      <div class="col-txt body-copy">
+        <p>The work starts at the sensor and ends at a dashboard. A capacitance instrument built
+          from an ESP32, a 1 MΩ charge network and an LM393 comparator; two RFID readers on
+          isolated SPI buses; a switch fabric segmented into three VLANs.</p>
+        <p class="muted">Every claim on this page is measured on the bench — oscilloscope
+          captures, LCR readings, acceptance-test logs, an official competition scorebook.</p>
+      </div>
+      <figure class="col-fig fig">
+        <img src="assets/bench-tgr.jpg" alt="Bench setup with breadboard, laptop and sensor hardware" width="1100" height="779">
+        <figcaption class="mono sm">Fig. 02 — Competition bench, TESA Top Gun Rally 2026</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head" style="border-bottom:none;padding-bottom:0">
+      <h2 class="display h2">Selected<br><span class="blue">Work</span></h2>
+      <div class="mono idx muted"><span class="blue">03</span> — 01 / 06</div>
+    </div>
+
+    <!-- 01 TGR -->
+    <article class="proj" id="p1" style="padding-top:clamp(34px,4.6vw,60px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">01 — Competition · Team TGR-51 “กาแฟอยู่นี่”</div>
+          <h3 class="display h3">Gold at<br><span class="blue">Top Gun Rally</span></h3>
+        </div>
+        <div class="mono sm role muted">Embedded systems track lead<br>20th edition · November 2026</div>
+      </div>
+      <div class="proj-body">
+        <div class="col-txt">
+          <p>A capacitance instrument built from discrete parts: 1 MΩ charge network, LM393
+            comparator, ESP32 GPIO capture. Time-to-charge is converted to capacitance, capacitance
+            to moisture content of coffee.</p>
+          <p class="muted">Ranked 12 of 56 teams overall, first in system integration of the
+            internal track.</p>
+          <div class="stats">
+            <div><div class="n">79.53</div><div class="k mono sm">Total score / 100</div></div>
+            <div><div class="n">81.66</div><div class="k mono sm">Integration</div></div>
+            <div><div class="n">Gold</div><div class="k mono sm">Award</div></div>
+          </div>
+          <a class="repo" href="https://github.com/jame447/tgr2026-moisture-meter">Firmware, calibration data, score report</a>
+        </div>
+        <div class="col-fig fig-stack">
+          <figure class="fig">
+            <img src="assets/score-report.jpg" alt="Official TESA Top Gun Rally 2026 score report for team TGR-51" width="900" height="1269">
+            <figcaption class="mono sm">Fig. 03 — Official score report, signed</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 01.1 calibration -->
+    <article class="proj" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">01.1 — Calibration</div>
+          <h3 class="display h3">Charge time<br><span class="blue">into percent</span></h3>
+        </div>
+        <div class="mono sm role muted">C₀ 10.72 pF · slope 0.00137724 pF/ns</div>
+      </div>
+      <div class="proj-body rev">
+        <div class="col-txt">
+          <p>GPIO18 fires the charge pulse, the comparator switches at 1.65 V set by a 10 kΩ
+            trimpot, GPIO19 timestamps the edge. A constant 1.151 pF offset between the raw
+            capture and the LCR reference is subtracted before the fit.</p>
+          <div class="stats">
+            <div><div class="n">±2.20</div><div class="k mono sm">pF zero deadband</div></div>
+            <div><div class="n">0.00</div><div class="k mono sm">ns SD at 20 pF</div></div>
+            <div><div class="n">31/32</div><div class="k mono sm">Points scored</div></div>
+          </div>
+        </div>
+        <div class="col-fig">
+          <div class="mono sm muted" style="margin-bottom:14px">Relative error vs. lab reference · tolerance 5 %</div>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="lbl mono sm"><span>Sample 1 · 6.9 % moisture</span><span class="blue">0.32 %</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:6.4%"></div><span class="bar-limit"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl mono sm"><span>Sample 2 · 11.3 %</span><span class="blue">0.92 %</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:18.4%"></div><span class="bar-limit"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl mono sm"><span>Sample 3 · 14.4 %</span><span class="blue">2.92 %</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:58.4%"></div><span class="bar-limit"></span></div>
+            </div>
+            <div class="note mono sm muted">Bars scaled to a 5 % tolerance line. Wet sample loses
+              half a point to drift at the moisture boundary.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 DOOR LOCK -->
+    <article class="proj" id="p2" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">02 — Hardware / Firmware · 2026</div>
+          <h3 class="display h3">Smart<br><span class="blue">door lock</span></h3>
+        </div>
+        <div class="mono sm role muted">ESP32 · EasyEDA 2-layer<br>13 / 13 acceptance tests</div>
+      </div>
+      <div class="proj-body">
+        <div class="col-txt">
+          <p>Dual MFRC522 readers on isolated SPI buses — entry on VSPI, exit on HSPI —
+            ultrasonic wake at 45 cm, and a JPEG event capture posted to a Node / Socket.IO
+            dashboard with a server-side audit trail.</p>
+          <p class="muted">Board: 3.3 V regulation, level shifting, RFID footprints, solenoid
+            driver with 1N4007 flyback protection.</p>
+          <div class="stats">
+            <div><div class="n">13/13</div><div class="k mono sm">Acceptance tests</div></div>
+            <div><div class="n">97 %+</div><div class="k mono sm">Pass rate</div></div>
+            <div><div class="n">45 cm</div><div class="k mono sm">Wake radius</div></div>
+          </div>
+          <a class="repo" href="https://github.com/jame447/smart-door-lock-hardware">Firmware, PCB, acceptance log</a>
+        </div>
+        <div class="col-fig fig-stack">
+          <figure class="fig">
+            <img src="assets/bench.jpg" alt="Bench prototype of the smart door lock on an MDF base" width="1300" height="758">
+            <figcaption class="mono sm">Fig. 04 — Bench prototype, mid-debug</figcaption>
+          </figure>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <figure class="fig">
+              <img src="assets/pcb-3d.jpg" alt="3D render of the custom PCB" width="760" height="760">
+              <figcaption class="mono sm">Fig. 05 — 3D board</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="assets/pcb-2d.jpg" alt="2D PCB layout" width="560" height="900">
+              <figcaption class="mono sm">Fig. 06 — 2D layout</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 NETWORK -->
+    <article class="proj" id="p3" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">03 — Networks · 2026</div>
+          <h3 class="display h3">Three VLANs<br><span class="blue">one rack</span></h3>
+        </div>
+        <div class="mono sm role muted">Huawei AR651 · S5735 L3<br>0 % packet loss</div>
+      </div>
+      <div class="proj-body rev">
+        <div class="col-txt">
+          <p>VLAN 10 / 20 / 30 segmented across router, firewall, L3 core and access switches,
+            with NAT to WAN and SSH-only management; telnet disabled.</p>
+          <div class="stats">
+            <div><div class="n">0 %</div><div class="k mono sm">Packet loss</div></div>
+            <div><div class="n">3</div><div class="k mono sm">VLAN scopes</div></div>
+            <div><div class="n">22</div><div class="k mono sm">SSH only</div></div>
+          </div>
+          <a class="repo" href="https://github.com/jame447/huawei-network-lab">Running config, topology, verification</a>
+        </div>
+        <figure class="col-fig fig">
+          <img src="assets/topology.jpg" alt="Network topology diagram with VLAN segmentation" width="1300" height="900">
+          <figcaption class="mono sm">Fig. 07 — Topology: VLAN 10 / 20 / 30</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 04 DIGITAL -->
+    <article class="proj" id="p4" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">04 — Logic / FPGA · 2026</div>
+          <h3 class="display h3">From gates<br><span class="blue">to FPGA</span></h3>
+        </div>
+        <div class="mono sm role muted">Altera Cyclone II<br>TTL breadboards</div>
+      </div>
+      <div class="proj-body">
+        <div class="col-txt">
+          <p><strong>K-map → 4:1 MUX.</strong> Minimised SOP, pin-assigned schematic; all 16 input
+            combinations verified on LEDs.</p>
+          <p><strong>74154 decoder.</strong> Binary-to-7-segment driver, hardware states 0–9
+            checked one by one.</p>
+          <p><strong>MOD-6 counter.</strong> JK flip-flops with self-reset on Q2·Q1; roll-over 0–5
+            captured on the scope.</p>
+        </div>
+        <div class="col-fig">
+          <div style="background:var(--ink);color:var(--paper);padding:clamp(20px,2.6vw,32px)">
+            <div class="mono sm" style="color:var(--tint);margin-bottom:14px">Asynchronous pump controller</div>
+            <div class="mono" style="font-size:13px;line-height:1.8;letter-spacing:.02em;text-transform:none">
+              Y = (S1' · y) + S2'<br>
+              traced from primitive flow and implication tables — hazard-free hysteresis verified:
+              empty → lower → cutoff → hold → refill.
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 SIGNALS -->
+    <article class="proj" id="p5" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">05 — Data communication · 2026</div>
+          <h3 class="display h3">Line codes,<br><span class="blue">framing, telemetry</span></h3>
+        </div>
+        <div class="mono sm role muted">9600 8N1 · 64 Hz TDM<br>MQTT · HTTP</div>
+      </div>
+      <div class="proj-body rev">
+        <div class="col-txt">
+          <p><strong>Oscilloscope.</strong> Tektronix capture at 5.00 V/div isolating the UART
+            start bit, eight data bits and stop bit at 9600 bps.</p>
+          <p><strong>Line codes.</strong> NRZ-L and NRZ-I encoders on D8 / D2 / D13 at 1 Hz,
+            clock-synchronised against the receiver.</p>
+          <p><strong>Multiplexing.</strong> Two 7-segment displays time-division multiplexed at
+            64 Hz — no visible flicker.</p>
+          <p><strong>Telemetry.</strong> Mosquitto MQTT with QoS 0/1/2, HTTP publishing to a
+            ThingSpeak channel.</p>
+        </div>
+        <div class="col-fig">
+          <div style="background:var(--cobalt);color:var(--paper);padding:clamp(22px,2.8vw,34px)">
+            <div class="mono sm" style="color:var(--tint)">Frame</div>
+            <div class="mono" style="font-size:14px;line-height:2;letter-spacing:.06em;text-transform:none;margin-top:12px">
+              START&nbsp; D0..D7&nbsp; STOP<br>
+              9600 8N1<br>
+              TX PIN 1<br>
+              5.00 V/div<br>
+              1 bit = 104 µs
+            </div>
+            <div style="font-size:13px;color:var(--tint);margin-top:16px;line-height:1.6">
+              Framing decoded from the waveform, not from the datasheet.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive nRF24L01 Diagram -->
+      <div class="proj-body" style="margin-top:clamp(32px,4.2vw,56px)">
+        <div class="col-txt">
+          <div class="mono sm blue" style="margin-bottom:12px">Interactive RF Topology</div>
+          <p><strong>nRF24L01 Alarm System.</strong> Click sensor nodes to fire alarm packets 
+            across Channel 66. Watch the RF frame parser, relay control, LCD display and siren react in real-time.</p>
+          <p class="mono sm muted">Protocol: <code>"AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;"</code> · 
+            Address: CE05 · Mute/Reset via Pin 2 long-press</p>
+        </div>
+        <div class="col-fig" style="grid-column:1/-1">
+          <iframe src="nrf-diagram.html" 
+            title="nRF24L01 2.4 GHz alarm system — interactive signal path diagram"
+            loading="lazy"
+            style="width:100%;height:660px;border:0;border-radius:8px;background:#080c12;display:block"></iframe>
+          <div style="margin-top:12px">
+            <a class="mono sm blue" href="nrf-diagram.html" target="_blank" rel="noopener" style="text-decoration:none">
+              Open full-screen diagram →
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 SECURITY -->
+    <article class="proj" id="p6" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">06 — Security · 2026</div>
+          <h3 class="display h3">Break it,<br><span class="blue">then harden it</span></h3>
+        </div>
+        <div class="mono sm role muted">3 exploit classes attempted<br>3 blocked · 1 tamper event</div>
+      </div>
+      <div class="proj-body">
+        <div class="col-txt">
+          <p><strong>PKI.</strong> RSA-2048 encryption with SHA-256 signatures — a tampered
+            contract.txt fails verification.</p>
+          <p><strong>TLS.</strong> Dockerised NGINX terminating TLS 1.2/1.3, port 80 permanently
+            redirected to 443.</p>
+          <p><strong>Web.</strong> SQL injection, reflected XSS and CSRF blocked in DVWA with PDO
+            prepared statements; Burp Suite as the probe.</p>
+          <p><strong>Host.</strong> Trivy scan clean of HIGH / CRITICAL, Snort IDS rules
+            1000001/2, SSH key-only, no root login.</p>
+        </div>
+        <div class="col-fig">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div style="background:rgba(16,16,22,.05);padding:20px">
+              <div class="mono sm blue">Integrity</div>
+              <div class="display" style="font-size:34px;margin-top:10px">Fail</div>
+              <div class="mono sm muted" style="margin-top:6px">on tampered contract</div>
+            </div>
+            <div style="background:rgba(16,16,22,.05);padding:20px">
+              <div class="mono sm blue">DVWA</div>
+              <div class="display" style="font-size:34px;margin-top:10px">0/3</div>
+              <div class="mono sm muted" style="margin-top:6px">exploits succeeded</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 04 FIELD NOTES ============ -->
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display h2">What<br><span class="blue">broke</span></h2>
+      <div class="mono idx muted"><span class="blue">04</span> — Field notes</div>
+    </div>
+    <p class="body-copy muted" style="margin:22px 0 0">Five things that did not work first time.
+      Four are closed. The last is disclosed, not hidden.</p>
+    <div class="notes">
+      <div class="note-head mono sm muted">
+        <span>No.</span><span>Symptom</span><span>Change</span><span>Measured after</span>
+      </div>
+      <div class="note-row rv">
+        <span class="num">01</span>
+        <span class="sym">micros() quantised the edge to 1 µs</span>
+        <span class="chg">Timed the charge with the CPU cycle counter at 240 MHz — 4.17 ns per cycle.</span>
+        <span class="aft">0.00 ns SD across repeat runs at 20 pF.</span>
+      </div>
+      <div class="note-row rv">
+        <span class="num">02</span>
+        <span class="sym">FreeRTOS and flash-cache misses shifted the timestamp</span>
+        <span class="chg">Sampled inside a critical section, ISR marked IRAM_ATTR, 50 % trimmed mean over 128 cycles.</span>
+        <span class="aft">Per-sample SD 0.043–0.073 ns.</span>
+      </div>
+      <div class="note-row rv">
+        <span class="num">03</span>
+        <span class="sym">Raw reading sat 1.1510 pF below the LCR meter</span>
+        <span class="chg">Fixture offset held as a firmware constant, subtracted before the fit.</span>
+        <span class="aft">5.16 → 6.41 pF. All four points within ±0.02 pF.</span>
+      </div>
+      <div class="note-row rv">
+        <span class="num">04</span>
+        <span class="sym">Two MFRC522 readers fought over one SPI bus</span>
+        <span class="chg">Exit reader moved to an independent HSPI bus.</span>
+        <span class="aft">T02 exit scan 100 %. 13 / 13 acceptance tests green.</span>
+      </div>
+      <div class="note-row rv open">
+        <span class="num">05</span>
+        <span class="sym">Wet coffee at 30.40 pF still reads high</span>
+        <span class="chg">Open — that is where the charge-time fit bends.</span>
+        <span class="aft">14.718 vs 14.3 %: 2.92 % error, half a point of 25.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 CAPABILITIES ============ -->
+<section id="caps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display h2">What I<br><span class="blue">work with</span></h2>
+      <div class="mono idx muted"><span class="blue">05</span> — Tooling</div>
+    </div>
+    <div class="caps">
+      <div class="rv">
+        <h4>MCU &amp; analog front-end</h4>
+        <p>ESP32 / ESP32-S3 / ESP32-CAM · Arduino Uno · LM393 comparator · NE555 · 74LS series ·
+          MFRC522 RFID · NRF24L01 · HY-SRF05 · SH1106 OLED</p>
+      </div>
+      <div class="rv">
+        <h4>Firmware &amp; code</h4>
+        <p>C / C++ (Arduino core, ESP-IDF) · GPIO register I/O · PCNT + LEDC PWM · non-blocking
+          state machines · NVS persistence · Python · FastAPI</p>
+      </div>
+      <div class="rv">
+        <h4>Protocols &amp; network</h4>
+        <p>UART · SPI · I²C · ESP-NOW · MQTT · HTTP/REST · Socket.IO · Huawei AR651 / S5735 ·
+          VLAN 802.1Q · NAT · DHCP · SSH</p>
+      </div>
+      <div class="rv">
+        <h4>EDA, FPGA &amp; tooling</h4>
+        <p>EasyEDA 2-layer PCB · Quartus + Cyclone II · Logisim · SolidWorks 2023 · Tektronix
+          scope, LCR, DMM · Docker · NGINX TLS · Snort · Trivy</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="mono sm" style="color:var(--tint)">Contact — open to internship</div>
+    <h2 class="display h1" style="margin:.22em 0 0">Let's build<br>something that<br><span class="tint">measures.</span></h2>
+    <div class="rule"></div>
+    <div class="contact-grid">
+      <div><div class="k mono sm">Email</div><div class="v"><a href="mailto:thiraphat67200@gmail.com">thiraphat67200@gmail.com</a></div></div>
+      <div><div class="k mono sm">GitHub</div><div class="v"><a href="https://github.com/jame447">github.com/jame447</a></div></div>
+      <div><div class="k mono sm">Code</div><div class="v mono" style="font-size:.86em;line-height:1.7">
+        <a href="https://github.com/jame447/tgr2026-moisture-meter">tgr2026-moisture-meter</a><br>
+        <a href="https://github.com/jame447/smart-door-lock-hardware">smart-door-lock-hardware</a><br>
+        <a href="https://github.com/jame447/huawei-network-lab">huawei-network-lab</a>
+      </div></div>
+      <div><div class="k mono sm">Study</div><div class="v">Computer Engineering, KMITL</div></div>
+      <div><div class="k mono sm">Student ID</div><div class="v">67200368</div></div>
+      <div><div class="k mono sm">Resume</div><div class="v"><a href="assets/resume.pdf">PDF · one page</a></div></div>
+    </div>
+    <div class="sig mono sm">
+      <span>ธีรภัทร ทองสิงห์ · เปิดรับโอกาสฝึกงานด้าน Embedded Systems / IoT</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</section>
+
+<dialog id="lightbox">
+  <button type="button">Close</button>
+  <figure><img alt=""><figcaption class="mono sm"></figcaption></figure>
+</dialog>
+
+<script>
+// reveal on scroll — one observer, no library
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// scroll progress line
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+}, { passive: true });
+
+// nav marks the section in view
+const links = [...document.querySelectorAll('.top nav a')];
+const navIO = new IntersectionObserver(es => {
+  es.forEach(e => {
+    const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+    if (a) a.classList.toggle('on', e.isIntersecting);
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) navIO.observe(s); });
+
+// lightbox: click a figure to see it full size
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+const lbCap = lb.querySelector('figcaption');
+document.querySelectorAll('.fig img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', () => {
+    lbImg.src = img.dataset.full || img.currentSrc || img.src;
+    lbCap.textContent = img.alt || '';
+    lb.showModal();
+  });
+});
+lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) lb.close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && lb.open) lb.close(); });
+</script>
 </body>
 </html>
