@@ -54,7 +54,7 @@
     <div><div class="n">3.04</div><div class="k mono sm">Cumulative GPA</div></div>
     <div><div class="n">85</div><div class="k mono sm">Credits earned</div></div>
     <div><div class="n">37</div><div class="k mono sm">Lab reports</div></div>
-    <div><div class="n">06</div><div class="k mono sm">Selected projects</div></div>
+    <div><div class="n">07</div><div class="k mono sm">Selected projects</div></div>
   </div>
 </div>
 
@@ -62,8 +62,8 @@
 <section id="index">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display h2">Index<br><span class="blue">01—06</span></h2>
-      <div class="mono idx muted"><span class="blue">01</span> — Six projects</div>
+      <h2 class="display h2">Index<br><span class="blue">01—07</span></h2>
+      <div class="mono idx muted"><span class="blue">01</span> — Seven projects</div>
     </div>
     <div class="idx-list">
       <a class="idx-row rv" href="#p1">
@@ -100,6 +100,12 @@
         <span class="num">06</span>
         <span class="t">Security &amp; Hardening</span>
         <span class="d">RSA-2048 + SHA-256 · TLS 1.2/1.3 · DVWA exploitation</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="idx-row rv" href="#p7">
+        <span class="num">07</span>
+        <span class="t">Alarm Node</span>
+        <span class="d">nRF24L01 2.4 GHz link · AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt; framing · relay + siren</span>
         <span class="y">2026</span>
       </a>
     </div>
@@ -385,6 +391,130 @@
         </div>
       </div>
     </article>
+
+    <!-- 07 ALARM NODE -->
+    <article class="proj" id="p7" style="padding-top:clamp(46px,6vw,86px)">
+      <div class="proj-head">
+        <div>
+          <div class="mono muted" style="margin-bottom:14px">07 — Data communication · Team project</div>
+          <h3 class="display h3">Alarm node,<br><span class="blue">2.4 GHz RF link</span></h3>
+        </div>
+        <div class="mono sm role muted">nRF24L01 · CH 66 · addr CE05<br>3 sensor nodes → 1 alarm node</div>
+      </div>
+
+      <div class="proj-body">
+        <div class="col-txt">
+          <p><strong>Frame.</strong> Three sensor nodes broadcast one ASCII payload on nRF24L01
+            channel 66, pipe address <code>CE05</code>:
+            <code>AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;</code>. There is no length field — the
+            comma count <em>is</em> the schema check.</p>
+          <p><strong>Parse.</strong> The alarm node trims whatever the pipe delivers, drops any
+            packet that does not open with <code>AL,</code>, splits node / text / command, then
+            drives a 5 V relay on D4 and a 12 V siren.</p>
+          <p><strong>Interlock.</strong> Pin 2 short press toggles mute, long press runs
+            <code>resetAll()</code>. Debounced at the pin inside a non-blocking state machine, so
+            the RF poll loop never starves.</p>
+          <p><strong>Readout.</strong> HD44780 1602 over I²C (PCF8574) prints the last node, its
+            message and the mute flag, clipped to 16 characters so the line never wraps.</p>
+          <p><strong>Up.</strong> A gateway republishes the same frames to Mosquitto at QoS 1 for
+            the dashboard; the HTTP/REST path publishes the trend to ThingSpeak.</p>
+        </div>
+        <figure class="col-fig fig">
+          <img src="assets/nrf-node.jpg" width="1053" height="1200"
+            alt="3D-printed alarm node: red faceplate, siren grille, LCD reading MUTE ON and a green mute button">
+          <figcaption class="mono sm">Fig. 07 — Printed enclosure, LCD latched at MUTE ON</figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div><div class="n">2.4 GHz</div><div class="k mono sm">nRF24L01 · channel 66 · pipe CE05</div></div>
+        <div><div class="n">3 → 1</div><div class="k mono sm">Sensor nodes into one alarm node</div></div>
+        <div><div class="n">3 / 3</div><div class="k mono sm">Scenarios latched: temp · light · air</div></div>
+      </div>
+
+      <!-- interactive link -->
+      <div class="rf" id="rfDemo">
+        <div class="rf-head">
+          <div class="mono sm muted">Live link — click a sensor node, or run the cycle</div>
+          <div class="rf-ctl">
+            <button type="button" class="rf-btn" data-demo>Run cycle</button>
+            <button type="button" class="rf-btn" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <svg class="rf-svg" viewBox="0 0 1040 330" role="img"
+          aria-label="Signal path: three sensor nodes transmit over 2.4 GHz to an alarm node, which republishes to an MQTT gateway">
+          <g class="rf-node" data-n="1" tabindex="0" role="button" aria-label="Fire node 1 hot temp">
+            <rect class="box" x="0" y="16" width="150" height="72"/>
+            <text x="14" y="40">Node 1</text>
+            <text class="sm" x="14" y="59">Hot temp</text>
+            <text class="sm" x="14" y="76">cmd 1 · ch 66</text>
+          </g>
+          <g class="rf-node" data-n="2" tabindex="0" role="button" aria-label="Fire node 2 light on">
+            <rect class="box" x="0" y="124" width="150" height="72"/>
+            <text x="14" y="148">Node 2</text>
+            <text class="sm" x="14" y="167">Light on</text>
+            <text class="sm" x="14" y="184">cmd 1 · ch 66</text>
+          </g>
+          <g class="rf-node" data-n="3" tabindex="0" role="button" aria-label="Fire node 3 air on">
+            <rect class="box" x="0" y="232" width="150" height="72"/>
+            <text x="14" y="256">Node 3</text>
+            <text class="sm" x="14" y="275">Air on</text>
+            <text class="sm" x="14" y="292">cmd 1 · ch 66</text>
+          </g>
+
+          <path id="p1" class="wire" d="M150 52 C 250 52 300 166 430 166"/>
+          <path id="p2" class="wire" d="M150 160 C 250 160 300 166 430 166"/>
+          <path id="p3" class="wire" d="M150 268 C 250 268 300 166 430 166"/>
+          <path id="pg" class="wire" d="M680 166 L 834 166"/>
+
+          <g class="rf-core">
+            <rect class="box" x="430" y="86" width="250" height="160"/>
+            <text x="446" y="108">Alarm node</text>
+            <rect class="lcd" x="444" y="120" width="222" height="52"/>
+            <text class="lcdtxt lcd1" x="456" y="143">ALARM READY</text>
+            <text class="lcdtxt lcd2" x="456" y="163">MUTE OFF</text>
+            <g class="chip" id="chipRelay" data-name="RELAY">
+              <rect class="box" x="444" y="188" width="104" height="28"/>
+              <text class="sm" x="456" y="207">RELAY OFF</text>
+            </g>
+            <g class="chip" id="chipSiren" data-name="SIREN">
+              <rect class="box" x="562" y="188" width="104" height="28"/>
+              <text class="sm" x="574" y="207">SIREN OFF</text>
+            </g>
+          </g>
+
+          <g class="rf-gw">
+            <rect class="box" x="834" y="96" width="206" height="140"/>
+            <text x="850" y="124">Gateway</text>
+            <text class="sm" x="850" y="146">MQTT QoS 1</text>
+            <text class="sm" x="850" y="164">HTTP → ThingSpeak</text>
+            <text class="sm" x="850" y="182">dashboard</text>
+          </g>
+        </svg>
+
+        <div class="mono sm muted rf-hint">Scroll the diagram sideways →</div>
+        <ol class="rf-log" aria-live="polite"></ol>
+      </div>
+
+      <div class="note-head mono sm muted">
+        <div>Node</div><div>Frame on the air</div><div>LCD after parse</div><div>Relay / siren</div>
+      </div>
+      <div class="notes">
+        <div class="note-row">
+          <span class="num">01</span><span class="sym">Node 1 · hot temp</span>
+          <span class="chg">AL,NODE1,HOT TEMP,1</span><span class="aft">HOT TEMP · SIREN ON</span>
+        </div>
+        <div class="note-row">
+          <span class="num">02</span><span class="sym">Node 2 · light on</span>
+          <span class="chg">AL,NODE2,LIGHT ON,1</span><span class="aft">LIGHT ON · SIREN ON</span>
+        </div>
+        <div class="note-row">
+          <span class="num">03</span><span class="sym">Node 3 · air on</span>
+          <span class="chg">AL,NODE3,AIR ON,1</span><span class="aft">AIR ON · SIREN ON</span>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -455,13 +585,22 @@
       </div>
       <div class="rv">
         <h4>Protocols &amp; network</h4>
-        <p>UART · SPI · I²C · ESP-NOW · MQTT · HTTP/REST · Socket.IO · Huawei AR651 / S5735 ·
+        <p>UART 8N1 framing · NRZ-L / NRZ-I line codes · 64 Hz TDM · SPI · I²C · ESP-NOW ·
+          MQTT (Mosquitto, QoS 0/1/2) · HTTP/REST · Socket.IO · Huawei AR651 / S5735 ·
           VLAN 802.1Q · NAT · DHCP · SSH</p>
       </div>
       <div class="rv">
         <h4>EDA, FPGA &amp; tooling</h4>
-        <p>EasyEDA 2-layer PCB · Quartus + Cyclone II · Logisim · SolidWorks 2023 · Tektronix
-          scope, LCR, DMM · Docker · NGINX TLS · Snort · Trivy</p>
+        <p>EasyEDA 2-layer PCB · Quartus + Cyclone II · Logisim · SolidWorks 2023 ·
+          Bambu Studio / Ultimaker Cura 3D print · Tektronix scope, LCR, DMM · Docker ·
+          NGINX TLS · Snort · Trivy</p>
+      </div>
+      <div class="rv">
+        <h4>RF link &amp; actuation</h4>
+        <p>nRF24L01 2.4 GHz transceiver · channel + pipe-address config · ASCII frame design and
+          parsing (<code>AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;</code>) · HD44780 1602 over
+          PCF8574 I²C · 5 V relay with flyback protection · 12 V siren · debounced short/long
+          key state machine</p>
       </div>
     </div>
   </div>
@@ -535,6 +674,101 @@ document.querySelectorAll('.fig img').forEach(img => {
 });
 lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) lb.close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && lb.open) lb.close(); });
+
+/* ---------- live RF link demo (project 07) ---------- */
+(() => {
+  const rf = document.getElementById('rfDemo');
+  if (!rf) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = rf.querySelector('.rf-svg');
+  const log = rf.querySelector('.rf-log');
+  const l1 = rf.querySelector('.lcd1');
+  const l2 = rf.querySelector('.lcd2');
+  const chipR = rf.querySelector('#chipRelay');
+  const chipS = rf.querySelector('#chipSiren');
+  const muteBtn = rf.querySelector('[data-mute]');
+  const demoBtn = rf.querySelector('[data-demo]');
+  const NODES = {
+    1: { id: 'NODE1', msg: 'HOT TEMP' },
+    2: { id: 'NODE2', msg: 'LIGHT ON' },
+    3: { id: 'NODE3', msg: 'AIR ON' }
+  };
+  let muted = false, cycle = null;
+
+  const lcd = (a, b) => { l1.textContent = a; l2.textContent = b; };
+  const stamp = () => new Date().toLocaleTimeString('en-GB', { hour12: false });
+
+  function add(txt) {
+    const li = document.createElement('li');
+    li.textContent = stamp() + '  ' + txt;
+    log.prepend(li);
+    while (log.children.length > 4) log.lastChild.remove();
+  }
+
+  function chip(el, on) {
+    el.classList.toggle('on', on);
+    el.querySelector('text').textContent = el.dataset.name + (on ? ' ON' : ' OFF');
+  }
+
+  function fire(n) {
+    const node = NODES[n], wire = svg.querySelector('#p' + n);
+    if (!node || !wire) return;
+
+    // packet: a cobalt dot riding the same path the wire draws
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('r', '5');
+    dot.setAttribute('class', 'pkt');
+    const move = document.createElementNS(NS, 'animateMotion');
+    move.setAttribute('dur', '.7s');
+    move.setAttribute('fill', 'freeze');
+    move.setAttribute('path', wire.getAttribute('d'));
+    dot.appendChild(move);
+    svg.appendChild(dot);
+    setTimeout(() => dot.remove(), 1400);
+
+    add('TX ' + node.id + ' → AL,' + node.id + ',' + node.msg + ',1');
+
+    setTimeout(() => {
+      lcd(node.msg, muted ? 'MUTED' : 'SIREN ON');
+      chip(chipR, true);
+      chip(chipS, !muted);
+      add('RX ' + node.msg + ' · relay ON · siren ' + (muted ? 'OFF (muted)' : 'ON'));
+      setTimeout(() => { chip(chipR, false); chip(chipS, false); }, 1700);
+    }, 720);
+  }
+
+  rf.querySelectorAll('.rf-node').forEach(g => {
+    const go = () => fire(+g.dataset.n);
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? 'Unmute' : 'Mute';
+    muteBtn.classList.toggle('on', muted);
+    lcd(muted ? 'MUTED' : 'ALARM READY', muted ? 'MUTE ON' : 'MUTE OFF');
+    chip(chipS, false);
+    add('pin 2 short press · mute ' + (muted ? 'engaged' : 'released'));
+  });
+
+  demoBtn.addEventListener('click', () => {
+    if (cycle) {
+      clearInterval(cycle); cycle = null;
+      demoBtn.textContent = 'Run cycle';
+      return;
+    }
+    let i = 1;
+    fire(i);
+    demoBtn.textContent = 'Stop cycle';
+    cycle = setInterval(() => { i = i % 3 + 1; fire(i); }, 1900);
+  });
+
+  lcd('ALARM READY', 'MUTE OFF');
+  add('boot · nRF24 ch 66 · addr CE05 · relay D4 low');
+})();
 </script>
 </body>
 </html>

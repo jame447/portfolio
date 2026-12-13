@@ -50,6 +50,9 @@ GPA 3.04, 85 credits — KMITL transcript.
 
 - Click any figure for a full-size lightbox (`<dialog>`, Esc or Close to exit).
 - Progress bar at the top tracks scroll; nav underlines the section in view.
+- Project 07 carries a live RF link diagram (inline SVG, no libraries): click a sensor
+  node or press Enter on it to animate a packet across the air, then watch the LCD,
+  relay and siren chips and the frame log react. Mobile scrolls the diagram sideways.
 - Cards and rows reveal on scroll. No JS libraries — ~40 lines total.
 
 ## Images
