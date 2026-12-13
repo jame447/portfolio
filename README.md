@@ -45,3 +45,14 @@ Score 79.53 / 100, rank 12 / 56, integration 52.8 / 55 — official TGR 2026 sco
 C₀ 10.72 pF, slope 0.00137724 pF/ns, offset 1.1510 pF, R² 0.999050 — firmware constants and
 LCR bench points. 13 / 13 acceptance tests, 97 % pass — door lock trial log.
 GPA 3.04, 85 credits — KMITL transcript.
+
+## Interaction
+
+- Click any figure for a full-size lightbox (`<dialog>`, Esc or Close to exit).
+- Progress bar at the top tracks scroll; nav underlines the section in view.
+- Cards and rows reveal on scroll. No JS libraries — ~40 lines total.
+
+## Images
+
+Natural colour, no duotone. `assets/` holds the resized originals; regenerate with
+`python` and any resizer if the sources change.
