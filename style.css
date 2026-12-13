@@ -201,3 +201,34 @@ section{padding:clamp(62px,8.5vw,132px) 0 0}
 }
 .repo:hover{opacity:.6}
 .repo::before{content:"↗";font-size:13px;letter-spacing:0}
+
+/* ---------- interaction ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cobalt);z-index:60;
+  transition:width .1s linear}
+.fig img,.portrait img{cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fig:hover img{transform:scale(1.015)}
+.top nav a.on{opacity:1;color:var(--cobalt)}
+
+dialog#lightbox{
+  border:0;padding:0;margin:0;background:transparent;max-width:none;max-height:none;
+  width:100vw;height:100vh;overflow:hidden;
+}
+dialog#lightbox[open]{display:grid;place-items:center}
+dialog#lightbox figure{margin:0;display:grid;justify-items:center;gap:0;padding:0 4vw}
+dialog#lightbox button{
+  position:fixed;top:18px;right:22px;z-index:2;background:none;border:1px solid rgba(244,241,234,.4);
+  color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+dialog#lightbox button:hover{background:var(--paper);color:var(--cobalt);border-color:var(--paper)}
+dialog#lightbox::backdrop{background:rgba(16,16,22,.9)}
+dialog#lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;
+  object-fit:contain;cursor:zoom-out}
+dialog#lightbox figcaption, dialog#lightbox .cap{color:var(--tint);font-family:var(--mono);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+dialog#lightbox[open]{animation:lb .28s ease}
+@keyframes lb{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+dialog#lightbox>button{position:absolute;top:18px;right:18px;z-index:2;
+  background:none;border:1px solid rgba(244,241,234,.5);color:var(--paper);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 14px;cursor:pointer}
+dialog#lightbox>button:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
