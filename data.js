@@ -202,7 +202,7 @@ window.PORTFOLIO_DATA = {
       "labs.eyebrow": "ปฏิบัติการวิศวกรรม · กว่า 37 รายงานแล็บ",
       "labs.title": "คลังปฏิบัติการวิศวกรรมหลัก (Core Engineering Labs)",
       "labs.sub":
-        "ประสบการณ์ลงมือทำจริงด้าน FPGA, การวัดคลื่นสัญญาณด้วย Oscilloscope, ตั้งค่าอุปกรณ์เครือข่าย Huawei ระดับองค์กร และความมั่นคงปลอดภัย Linux/Docker",
+        "ประสบการณ์ลงมือทำจริงด้าน FPGA, การวัดคลื่นสัญญาณด้วย Oscilloscope, พัฒนา Alarm Node สื่อสารคลื่นวิทยุ NRF24L01 2.4 GHz และความมั่นคงปลอดภัย Linux/Docker",
       "contact.eyebrow": "การศึกษาและการติดต่อสำหรับฝึกงาน",
       "contact.title": "พร้อมเข้าร่วมทีมวิศวกรรม Embedded Hardware &amp; Firmware",
       "contact.sub":
@@ -537,25 +537,14 @@ window.PORTFOLIO_DATA = {
       verified: "Confirmed Entry ID 4–7 cloud updates via JSON feed retrieval and automated chart telemetry."
     },
     {
-      domain: "networks",
-      domainLabel: "Computer Networks",
-      title: "Enterprise Huawei AR651 Router & S5735 L3 Switch Rack Configuration",
-      course: "Computer Networks (Labs 10–11 & Rack Topology)",
-      tools: ["Huawei AR651", "Huawei S5735-L16T4X-QA-V2", "PuTTY 9600-8-N-1", "VLAN / NAT"],
+      domain: "datacomm",
+      domainLabel: "Data Comm & Signals",
+      title: "Alarm Node: nRF24L01 Ch.66 RF Receiver, 12 V Relay/Siren & I2C LCD",
+      course: "Data Communications (Alarm Node Project)",
+      tools: ["Arduino Uno R3", "NRF24L01", "16×2 I2C LCD", "12 V Relay + Siren", "SolidWorks 2023"],
       summary:
-        "Configured physical Huawei S5735 L3 switches (vlan batch 10 20, access/trunk GE ports, Vlanif 10/20 SVIs, ip routing) and Huawei AR651 routers (GE0/0/1 LAN 192.168.1.1/24, GE0/0/2 WAN 172.16.8.231/20, DHCP LAN-POOL, ACL 2000 NAT outbound, AAA + STelnet SSH) inside a 47U Data Center rack.",
-      verified: "0% packet loss across inter-VLAN and NAT uplink pings plus verified display ip routing-table & rack diagram (rack-67200368.png).",
-      hasRackPreview: true
-    },
-    {
-      domain: "networks",
-      domainLabel: "Computer Networks",
-      title: "Cisco Packet Tracer: OSI PDU Inspection, /25–/26 Subnetting, 802.1Q & RIP",
-      course: "Computer Networks (Labs 1–9)",
-      tools: ["Cisco Packet Tracer 8", "Catalyst 2960/3560", "Router 1941", "DHCP / RIP"],
-      summary:
-        "Analyzed L2/L3 PDU encapsulation across routers and switches, designed /25 and /26 VLSM subnets, traced dynamic MAC address table re-learning on port swaps, and implemented static routing, RIP, and Router-on-a-Stick 802.1Q subinterfaces.",
-      verified: "Confirmed L2 MAC rewrite at router boundaries while preserving end-to-end IPv4 headers and isolated VLAN broadcast domains."
+        "Built the Arduino Uno R3 NRF24L01 Ch.66 RF packet parser (AL,<node>,<text>,<cmd>), an 80 ms debounced mute & ≥1.2 s long-press reset state machine, an active-LOW 12 V siren relay with 1N4007 flyback, 16×2 I2C LCD status feedback, and a SolidWorks 3D-printed enclosure.",
+      verified: "Serves as the real-time RF alarm subsystem inside a 6-node MQTT / Node-RED / Looker IoT pipeline."
     },
     {
       domain: "security",

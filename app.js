@@ -898,15 +898,6 @@
           <div class="chip-cloud">
             ${l.tools.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
           </div>
-          ${
-            l.hasRackPreview
-              ? `<div>
-                   <button class="btn btn-secondary btn-sm" type="button" data-lightbox="assets/rack-67200368.png" data-caption="Computer Network Laboratory Topology &amp; 47U Data Center Rack (67200368 Thiraphat Thongsing)">
-                     Inspect Rack &amp; VLAN Diagram (rack-67200368.png) ⤢
-                   </button>
-                 </div>`
-              : ""
-          }
           <div class="lab-verified">✓ ${escapeHtml(l.verified)}</div>
         </article>`
       )

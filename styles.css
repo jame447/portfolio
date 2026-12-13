@@ -1774,7 +1774,9 @@ tr:last-child td {
     break-inside: avoid;
   }
 
-  .no-print {
+  .no-print,
+  .certificate-overlay,
+  .lightbox-hint {
     display: none !important;
   }
 
