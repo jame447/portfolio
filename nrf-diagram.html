@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>nRF24L01 2.4 GHz Alarm Link — Interactive Signal Path | Thiraphat Thongsing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#080c12; --surface:#121a26; --surface-2:#182232;
+  --border:rgba(148,163,184,.16); --border-strong:rgba(56,189,248,.35);
+  --text:#eef2f7; --text-muted:#9aa7b8; --text-dim:#6c7a8d;
+  --cyan:#22d3ee; --cyan-soft:rgba(34,211,238,.12);
+  --emerald:#10b981; --amber:#f59e0b; --rose:#fb7185;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",Consolas,monospace;
+  --radius-md:14px; --radius-lg:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;padding:clamp(1rem,3vw,2.5rem) 0 3rem;min-height:100vh;
+  font-family:var(--font-body);color:var(--text);line-height:1.6;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%,rgba(34,211,238,.08),transparent 42%),
+    radial-gradient(circle at 88% 12%,rgba(245,158,11,.06),transparent 36%),
+    linear-gradient(to right,rgba(148,163,184,.035) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(148,163,184,.035) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,32px 32px,32px 32px;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(.75rem,2vw,1.5rem)}
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:.5rem}
+h1{font-family:var(--font-display);font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.02em}
+.sub{color:var(--text-muted);max-width:74ch;margin:0 0 1rem;font-size:.94rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+.badge{font-family:var(--font-mono);font-size:.7rem;padding:.25rem .55rem;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);background:rgba(148,163,184,.06)}
+.badge.c{color:var(--cyan);border-color:var(--border-strong);background:var(--cyan-soft)}
+.badge.a{color:var(--amber);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.12)}
+.badge.e{color:var(--emerald);border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1rem;align-items:start}
+@media (max-width:980px){.stage{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem}
+svg#diagram{width:100%;height:auto;display:block;overflow:visible}
+
+/* --- SVG element styling --- */
+.pcb{fill:#0b1220;stroke:rgba(56,189,248,.28);stroke-width:1.4;rx:16}
+.chip{fill:#111a28;stroke:rgba(148,163,184,.28);stroke-width:1.2;transition:stroke .25s,fill .25s}
+.chip:hover{stroke:var(--cyan);cursor:pointer}
+.chip.on{stroke:var(--cyan);fill:#0e1d2b}
+.lbl{font-family:var(--font-mono);font-size:11px;fill:var(--text-muted);letter-spacing:.04em}
+.lbl.cy{fill:var(--cyan)}
+.lbl.am{fill:var(--amber)}
+.tiny{font-family:var(--font-mono);font-size:9px;fill:var(--text-dim)}
+.node-chip{cursor:pointer}
+.node-chip:focus{outline:none}
+.node-chip:hover .chip,.node-chip:focus-visible .chip{stroke:var(--cyan);fill:#0e1d2b}
+.node-chip.tx .chip{stroke:var(--emerald);fill:#0c211b}
+.antenna{stroke:var(--text-dim);stroke-width:1.6;fill:none}
+.rf-arc{fill:none;stroke:var(--cyan);stroke-width:1.6;opacity:.22;transition:opacity .3s,stroke .3s}
+.rf-arc.hot{opacity:.85;animation:rfPulse 1s ease-out infinite}
+@keyframes rfPulse{0%{opacity:.9}70%{opacity:.15}100%{opacity:.9}}
+.link{fill:none;stroke:rgba(56,189,248,.18);stroke-width:1.6;stroke-dasharray:5 6}
+#pkt{fill:var(--cyan);filter:url(#glow);opacity:0}
+.led{fill:#2b3644;transition:fill .2s}
+.led.on{fill:var(--amber);filter:url(#glowAm)}
+.siren-body{fill:#1a2434;stroke:rgba(251,113,133,.4);stroke-width:1.4}
+.siren-wave{fill:none;stroke:var(--rose);stroke-width:2;opacity:0}
+.wailing .siren-wave{animation:wail .9s ease-out infinite}
+.wailing .siren-body{fill:#2b1520;stroke:var(--rose)}
+@keyframes wail{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.35)}}
+.lcd-bg{fill:#08130f;stroke:rgba(16,185,129,.45);stroke-width:1.4}
+.lcd-text{font-family:var(--font-mono);font-size:11.5px;fill:#3ddc97;letter-spacing:.06em}
+.stage-hit{cursor:pointer;fill:transparent}
+.lit{animation:lit .7s ease-out}
+@keyframes lit{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+.muted-mark{font-family:var(--font-mono);font-size:9px;fill:var(--amber);opacity:0;transition:opacity .2s}
+.muted-mark.on{opacity:1}
+
+/* --- side panel --- */
+.panel h2{font-family:var(--font-display);font-size:.9rem;margin:0 0 .55rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.pkt{font-family:var(--font-mono);font-size:.82rem;background:#060a10;border:1px solid var(--border);border-radius:10px;padding:.55rem .65rem;color:var(--text-dim);word-break:break-all;min-height:2.4rem}
+.pkt b{color:var(--cyan);font-weight:600}
+.pkt b.a{color:var(--amber)}
+.fields{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;font-family:var(--font-mono);font-size:.74rem;margin:.7rem 0 .2rem}
+.fields dt{color:var(--text-dim)}
+.fields dd{margin:0;color:var(--text)}
+button{font-family:var(--font-mono)}
+.act{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.btn{cursor:pointer;border-radius:10px;border:1px solid var(--border);background:rgba(148,163,184,.07);color:var(--text);font-size:.74rem;padding:.45rem .7rem;transition:.2s}
+.btn:hover{border-color:var(--border-strong);color:var(--cyan)}
+.btn.primary{background:var(--cyan-soft);border-color:var(--border-strong);color:var(--cyan)}
+.btn.hold{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:var(--emerald)}
+.btn.hold.muted{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);color:var(--amber)}
+.log{font-family:var(--font-mono);font-size:.72rem;background:#060a10;border:1px solid var(--border);border-radius:10px;padding:.55rem .65rem;height:132px;overflow-y:auto;color:var(--text-muted);margin-top:.8rem}
+.log div{white-space:pre-wrap;border-bottom:1px dashed rgba(148,163,184,.1);padding:.12rem 0}
+.log div:last-child{border:0}
+.log .ok{color:var(--emerald)}
+.log .warn{color:var(--amber)}
+.log .rf{color:var(--cyan)}
+.pipeline{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.pipe{cursor:pointer;font-family:var(--font-mono);font-size:.7rem;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);background:rgba(148,163,184,.05);transition:.2s}
+.pipe:hover,.pipe.on{border-color:var(--border-strong);color:var(--cyan);background:var(--cyan-soft)}
+.pipe:after{content:" ›";color:var(--text-dim)}
+.pipe:last-child:after{content:""}
+.note{font-size:.78rem;color:var(--text-dim);margin-top:1.1rem;max-width:80ch}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin-top:1.1rem}
+.kv{background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:var(--radius-md);padding:.65rem .75rem}
+.kv span{display:block;font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim)}
+.kv strong{font-family:var(--font-display);font-size:.92rem;color:var(--cyan);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">DATA COMMUNICATION · Group CE04 · Alarm Node</div>
+  <h1>2.4 GHz nRF24L01 Alarm Link — Interactive Signal Path</h1>
+  <p class="sub">
+    Three sensor nodes broadcast ASCII frames over a raw nRF24L01 radio link on Channel 66 (address <code>"CE05"</code>).
+    The Alarm Node parses <code>AL,&lt;node&gt;,&lt;text&gt;,&lt;cmd&gt;</code>, drives a 12 V siren through an active-LOW relay, renders status on a 16×2 I2C LCD,
+    and mirrors the event to a gateway → MQTT → dashboard. Click any node to fire a real packet through the path.
+  </p>
+  <div class="badges">
+    <span class="badge c">Arduino Uno R3</span>
+    <span class="badge a">nRF24L01 · CH 66 · "CE05"</span>
+    <span class="badge">16×2 I2C LCD 0x27</span>
+    <span class="badge">Relay D4 (active LOW)</span>
+    <span class="badge">Tactile BTN D2</span>
+    <span class="badge e">3D-printed enclosure</span>
+  </div>
+
+  <div class="stage">
+    <div class="card">
+      <svg id="diagram" viewBox="0 0 980 470" role="img" aria-label="Interactive diagram: sensor nodes transmit over nRF24L01 to the alarm node which drives relay, siren and LCD, then forwards to MQTT gateway">
+        <defs>
+          <filter id="glow" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glowAm" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#101a29" /><stop offset="1" stop-color="#0b1220" />
+          </linearGradient>
+        </defs>
+
+        <!-- ============ SENSOR NODES ============ -->
+        <g id="stageSensor">
+          <text class="tiny" x="34" y="46">SENSOR NODES · TX</text>
+
+          <g class="node-chip" data-node="1" tabindex="0" role="button" aria-label="Send Node 1 HOT TEMP packet">
+            <rect class="chip" x="34" y="72" width="158" height="66" rx="10" />
+            <path class="antenna" d="M186 96 v-14 h10" />
+            <text class="lbl cy" x="48" y="94">NODE 1</text>
+            <text class="lbl" x="48" y="112">HOTTEMP</text>
+            <text class="tiny" x="48" y="127">cmd=1 · 2.4 GHz</text>
+          </g>
+
+          <g class="node-chip" data-node="2" tabindex="0" role="button" aria-label="Send Node 2 LIGHT ON packet">
+            <rect class="chip" x="34" y="192" width="158" height="66" rx="10" />
+            <path class="antenna" d="M186 216 v-14 h10" />
+            <text class="lbl cy" x="48" y="214">NODE 2</text>
+            <text class="lbl" x="48" y="232">LIGHT ON</text>
+            <text class="tiny" x="48" y="247">cmd=1 · 2.4 GHz</text>
+          </g>
+
+          <g class="node-chip" data-node="3" tabindex="0" role="button" aria-label="Send Node 3 AIR ON packet">
+            <rect class="chip" x="34" y="312" width="158" height="66" rx="10" />
+            <path class="antenna" d="M186 336 v-14 h10" />
+            <text class="lbl cy" x="48" y="334">NODE 3</text>
+            <text class="lbl" x="48" y="352">AIR ON</text>
+            <text class="tiny" x="48" y="367">cmd=1 · 2.4 GHz</text>
+          </g>
+        </g>
+
+        <!-- ============ RF FIELD ============ -->
+        <g id="stageRF">
+          <text class="tiny" x="212" y="46">RF 2.4 GHz · CH 66</text>
+          <path class="rf-arc" d="M300 140 A 96 96 0 0 1 300 340" />
+          <path class="rf-arc" d="M318 128 A 116 116 0 0 1 318 352" />
+          <path class="rf-arc" d="M336 118 A 136 136 0 0 1 336 362" />
+          <text class="tiny" x="248" y="252" style="fill:#2f3d4f">SPI · 250 kbps</text>
+          <path class="link" id="p1" d="M192 105 C 290 100, 350 120, 448 130" />
+          <path class="link" id="p2" d="M192 225 C 300 220, 360 170, 448 145" />
+          <path class="link" id="p3" d="M192 345 C 320 340, 370 200, 448 160" />
+          <circle id="pkt" r="5.5" cx="0" cy="0" />
+        </g>
+
+        <!-- ============ ALARM NODE (RX) ============ -->
+        <g id="stageBoard">
+          <rect class="pcb" x="430" y="64" width="352" height="330" rx="18" />
+          <text class="tiny" x="446" y="86">ALARM NODE · ARDUINO UNO R3 · ALERT! CE04</text>
+
+          <!-- nRF24 RX module -->
+          <g id="stageRx">
+            <rect class="chip" x="446" y="96" width="126" height="60" rx="8" />
+            <text class="lbl cy" x="458" y="118">nRF24L01</text>
+            <text class="tiny" x="458" y="134">RX · CH 66 · CE05</text>
+            <text class="tiny" x="458" y="148">CSN 7 · CE 8</text>
+            <text class="tiny" x="330" y="404" text-anchor="start" style="fill:#2f3d4f"></text>
+          </g>
+
+          <!-- LCD 1602 -->
+          <g id="stageLcd">
+            <rect class="lcd-bg" x="590" y="96" width="176" height="76" rx="6" />
+            <text class="lcd-text" id="lcd0" x="602" y="124">Alarm Ready</text>
+            <text class="lcd-text" id="lcd1" x="602" y="148">MUTE: OFF</text>
+            <text class="muted-mark" id="lcdMute" x="690" y="168">[MUTED]</text>
+          </g>
+
+          <!-- Relay -->
+          <g id="stageRelay">
+            <rect class="chip" x="446" y="196" width="126" height="70" rx="8" />
+            <text class="lbl" x="458" y="220">RELAY · D4</text>
+            <text class="tiny" x="458" y="236">LOW = ON</text>
+            <circle class="led" id="led" cx="466" cy="250" r="6" />
+            <text class="tiny" x="480" y="254" id="ledTxt">OFF (HIGH)</text>
+          </g>
+
+          <!-- Siren -->
+          <g id="stageSiren">
+            <circle class="siren-body" cx="700" cy="290" r="31" />
+            <path class="siren-wave" d="M736 262 a 40 40 0 0 1 0 56" transform-origin="700 290" />
+            <path class="siren-wave" d="M748 252 a 54 54 0 0 1 0 76" transform-origin="700 290" />
+            <text class="tiny" x="668" y="336" text-anchor="middle">12 V SIREN</text>
+            <text class="lbl am" x="640" y="350" text-anchor="middle" id="sirenTxt">IDLE</text>
+          </g>
+
+          <!-- Tactile button -->
+          <g id="stageBtn">
+            <rect class="chip" id="btnRect" x="446" y="286" width="126" height="52" rx="8" />
+            <text class="lbl" x="458" y="308">PIN 2 · BTN</text>
+            <text class="tiny" x="458" y="324">short=MUTE · hold≥1.2s=RESET</text>
+          </g>
+
+          <text class="tiny" x="446" y="368" id="parseTxt">parser idle</text>
+        </g>
+
+        <!-- ============ GATEWAY ============ -->
+        <g id="stageGw">
+          <text class="tiny" x="812" y="86">EDGE → CLOUD</text>
+          <rect class="chip" x="812" y="96" width="136" height="58" rx="8" />
+          <text class="lbl cy" x="824" y="118">GATEWAY</text>
+          <text class="tiny" x="824" y="134">MQTT · Node-RED</text>
+          <rect class="chip" x="812" y="168" width="136" height="58" rx="8" />
+          <text class="lbl" x="824" y="190">APPS SCRIPT</text>
+          <text class="tiny" x="824" y="206">Sheets DB</text>
+          <rect class="chip" x="812" y="240" width="136" height="58" rx="8" />
+          <text class="lbl am" x="824" y="262">LOOKER</text>
+          <text class="tiny" x="824" y="278">Dashboard</text>
+          <path class="link" d="M782 175 C 800 175, 800 125, 812 125" />
+          <path class="link" d="M782 220 C 800 220, 800 197, 812 197" />
+          <path class="link" d="M782 268 C 800 268, 800 269, 812 269" />
+        </g>
+      </svg>
+
+      <div class="pipeline" id="pipeline">
+        <span class="pipe" data-stage="stageSensor">1 Sensor node</span>
+        <span class="pipe" data-stage="stageRF">2 RF TX CH66</span>
+        <span class="pipe" data-stage="stageRx">3 RX packet</span>
+        <span class="pipe" data-stage="stageBoard">4 parseAndHandle()</span>
+        <span class="pipe" data-stage="stageRelay">5 Relay D4</span>
+        <span class="pipe" data-stage="stageSiren">6 Siren / LCD</span>
+        <span class="pipe" data-stage="stageGw">7 Gateway MQTT</span>
+      </div>
+    </div>
+
+    <aside class="card panel">
+      <h2>Packet Inspector</h2>
+      <div class="pkt" id="pktStr">waiting for RF frame…</div>
+      <dl class="fields">
+        <dt>node</dt><dd id="fNode">—</dd>
+        <dt>text</dt><dd id="fText">—</dd>
+        <dt>cmd</dt><dd id="fCmd">—</dd>
+        <dt>mute</dt><dd id="fMute">off</dd>
+      </dl>
+      <div class="act">
+        <button class="btn primary" id="demoBtn" type="button">▶ Run auto demo</button>
+        <button class="btn hold" id="muteBtn" type="button" title="Short press toggles MUTE; hold ≥1.2 s runs resetAll()">PRESS / HOLD (PIN 2)</button>
+        <button class="btn" id="clearBtn" type="button">Clear log</button>
+      </div>
+      <div class="log" id="log"></div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <div class="kv"><span>Radio</span><strong>nRF24L01 · CH 66</strong></div>
+    <div class="kv"><span>Pipe address</span><strong>"CE05"</strong></div>
+    <div class="kv"><span>Frame format</span><strong>AL,node,text,cmd</strong></div>
+    <div class="kv"><span>Debounce / hold</span><strong>80 ms / 1200 ms</strong></div>
+  </div>
+
+  <p class="note">
+    Firmware behaviour mirrored from the submitted lab report: frames without the <code>AL</code> prefix are dropped,
+    the address is validated before the relay fires, a short button press toggles MUTE (alarm state is preserved),
+    and a long press ≥ 1.2 s calls <code>resetAll()</code>. Gateway/MQTT hop is the report's cloud stage — the radio hop itself
+    is fully internet-independent.
+  </p>
+</div>
+
+<script>
+(() => {
+  const NODES = {
+    1: { text: "HOTTEMP", cmd: 1, label: "NODE1 HOT TEMP" },
+    2: { text: "LIGHT ON", cmd: 1, label: "NODE2 LIGHT ON" },
+    3: { text: "AIR ON",   cmd: 1, label: "NODE3 AIR ON" }
+  };
+  const $ = (id) => document.getElementById(id);
+  const pkt = $("pkt"), logEl = $("log"), pktStr = $("pktStr");
+  const lcd0 = $("lcd0"), lcd1 = $("lcd1"), led = $("led"), ledTxt = $("ledTxt");
+  const sirenGrp = $("stageSiren"), sirenTxt = $("sirenTxt");
+  const arcs = [...document.querySelectorAll(".rf-arc")];
+  let muted = false, busy = false, demoTimer = null;
+
+  const log = (msg, cls = "") => {
+    const d = document.createElement("div");
+    d.className = cls;
+    d.textContent = msg;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+
+  const flash = (el) => {
+    el.classList.remove("lit");
+    void el.getBoundingClientRect();
+    el.classList.add("lit");
+  };
+
+  function setLcd(a, b) {
+    lcd0.textContent = a.padEnd(16, " ").slice(0, 16);
+    lcd1.textContent = b.padEnd(16, " ").slice(0, 16);
+  }
+
+  function paintMute() {
+    $("lcdMute").classList.toggle("on", muted);
+    $("fMute").textContent = muted ? "on (siren suppressed)" : "off";
+    $("muteBtn").classList.toggle("muted", muted);
+    $("muteBtn").textContent = muted ? "MUTED — press to unmute" : "PRESS / HOLD (PIN 2)";
+    if (muted) { sirenGrp.classList.remove("wailing"); sirenTxt.textContent = "MUTED"; }
+  }
+
+  // animate the packet along an SVG path using getPointAtLength
+  function travel(path, done) {
+    const len = path.getTotalLength();
+    const t0 = performance.now(), dur = 950;
+    pkt.setAttribute("opacity", "1");
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const pt = path.getPointAtLength(len * e);
+      pkt.setAttribute("cx", pt.x);
+      pkt.setAttribute("cy", pt.y);
+      if (t < 1) requestAnimationFrame(step);
+      else { pkt.setAttribute("opacity", "0"); done(); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  function rxHandle(nodeId) {
+    const n = NODES[nodeId];
+    $("parseTxt").textContent = `parseAndHandle("AL,${nodeId},${n.text},${n.cmd}") → OK`;
+    $("fNode").textContent = nodeId;
+    $("fText").textContent = n.text;
+    $("fCmd").textContent = n.cmd;
+    flash($("stageRx")); flash($("stageBoard"));
+
+    // relay + siren
+    led.classList.add("on");
+    ledTxt.textContent = "ON (LOW)";
+    if (!muted) {
+      sirenGrp.classList.add("wailing");
+      sirenTxt.textContent = "WAILING";
+      log(`SIREN ON · 12 V via relay D4 (LOW)`, "warn");
+    } else {
+      sirenGrp.classList.remove("wailing");
+      sirenTxt.textContent = "MUTED";
+      log("SIREN SUPPRESSED · mute flag set", "warn");
+    }
+    setLcd(n.label, `CMD ${n.cmd}  ${muted ? "MUTE" : "ARMED"}`);
+    flash($("stageLcd")); flash($("stageRelay")); flash($("stageSiren"));
+
+    setTimeout(() => {
+      led.classList.remove("on");
+      ledTxt.textContent = "OFF (HIGH)";
+      sirenGrp.classList.remove("wailing");
+      sirenTxt.textContent = muted ? "MUTED" : "IDLE";
+      flash($("stageGw"));
+      log(`MQTT publish → gateway · ${n.text}`, "ok");
+      busy = false;
+    }, 2200);
+  }
+
+  function send(nodeId) {
+    if (busy || !NODES[nodeId]) return;
+    busy = true;
+    const n = NODES[nodeId];
+    const frame = `AL,${nodeId},${n.text},${n.cmd}`;
+    pktStr.innerHTML = `AL,<b>${nodeId}</b>,<b>${n.text}</b>,<b class="a">${n.cmd}</b>`;
+    log(`TX nRF24 · CH 66 · "${frame}"`, "rf");
+    $("parseTxt").textContent = "waiting for radio…";
+
+    const chip = document.querySelector(`.node-chip[data-node="${nodeId}"]`);
+    chip.classList.add("tx");
+    arcs.forEach(a => a.classList.add("hot"));
+    flash($("stageSensor")); flash($("stageRF"));
+
+    travel($("p" + nodeId), () => {
+      arcs.forEach(a => a.classList.remove("hot"));
+      chip.classList.remove("tx");
+      log(`RX OK · frame validated (prefix "AL", addr "CE05")`, "ok");
+      rxHandle(nodeId);
+    });
+  }
+
+  // ---- sensor node clicks ----
+  document.querySelectorAll(".node-chip").forEach((chip) => {
+    const fire = () => {
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; $("demoBtn").textContent = "▶ Run auto demo"; }
+      send(chip.dataset.node);
+    };
+    chip.addEventListener("click", fire);
+    chip.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); } });
+  });
+
+  // ---- tactile button: short = mute toggle, long ≥1200ms = resetAll ----
+  const muteBtn = $("muteBtn");
+  let downAt = 0, longFired = false;
+  const pressStart = () => { downAt = performance.now(); longFired = false; };
+  const pressEnd = () => {
+    if (!downAt) return;
+    const held = performance.now() - downAt;
+    downAt = 0;
+    if (held >= 1200) return;           // long press already handled
+    muted = !muted;
+    paintMute();
+    log(`BTN short press (${Math.round(held)} ms) → ${muted ? "MUTE ON" : "MUTE OFF"}`, "warn");
+    setLcd(muted ? "Muted" : "Alarm Ready", `MUTE: ${muted ? "ON" : "OFF"}`);
+  };
+  muteBtn.addEventListener("pointerdown", pressStart);
+  muteBtn.addEventListener("pointerup", pressEnd);
+  muteBtn.addEventListener("pointerleave", () => { if (downAt) { downAt = 0; } });
+  muteBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") pressStart(); });
+  muteBtn.addEventListener("keyup", (e) => { if (e.key === "Enter" || e.key === " ") pressEnd(); });
+  // long-press detection is time based: poll while held
+  muteBtn.addEventListener("pointerdown", () => {
+    const id = setInterval(() => {
+      if (!downAt) return clearInterval(id);
+      if (performance.now() - downAt >= 1200 && !longFired) {
+        longFired = true; downAt = 0;
+        clearInterval(id);
+        muted = false; paintMute(); setLcd("RESET ALL", "MUTE: OFF");
+        led.classList.remove("on"); ledTxt.textContent = "OFF (HIGH)";
+        sirenGrp.classList.remove("wailing"); sirenTxt.textContent = "IDLE";
+        $("parseTxt").textContent = "resetAll() executed";
+        flash($("stageBtn")); flash($("stageRelay"));
+        log("BTN held ≥ 1200 ms → resetAll() · relay OFF, mute cleared", "warn");
+      }
+    }, 60);
+  });
+
+  // ---- pipeline chips highlight the matching block ----
+  document.querySelectorAll(".pipe").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const target = document.getElementById(chip.dataset.stage);
+      flash(target);
+      document.querySelectorAll(".pipe").forEach(p => p.classList.remove("on"));
+      chip.classList.add("on");
+    });
+  });
+
+  $("clearBtn").addEventListener("click", () => { logEl.innerHTML = ""; });
+
+  // ---- auto demo ----
+  $("demoBtn").addEventListener("click", (e) => {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; e.target.textContent = "▶ Run auto demo"; return; }
+    e.target.textContent = "⏸ Stop demo";
+    let i = 1;
+    send(i);
+    demoTimer = setInterval(() => { i = (i % 3) + 1; send(i); }, 3600);
+  });
+
+  // ---- boot ----
+  setLcd("Alarm Ready", "MUTE: OFF");
+  paintMute();
+  log("boot: nRF24 @ CH 66, addr CE05 · relay D4 HIGH · LCD 0x27 ready", "ok");
+  log('click a sensor node → watch "AL,<node>,<text>,<cmd>" cross the air', "rf");
+})();
+</script>
+</body>
+</html>
